@@ -38,7 +38,7 @@ for line in src.split('\n'):
 VO={'':('zh-TW-HsiaoChenNeural','zh-TW','-5%','0%'),'en':('en-US-AnaNeural','en-US','-10%','0%'),
  'b1':('zh-CN-YunxiaNeural','zh-CN','0%','0%'),'g1':('zh-CN-XiaoshuangNeural','zh-CN','0%','0%'),
  'b2':('zh-TW-YunJheNeural','zh-TW','-3%','+8%'),'g2':('zh-TW-HsiaoChenNeural','zh-TW','+8%','+18%'),
- 'b3':('zh-CN-YunxiaNeural','zh-CN','-5%','-5%'),'g3':('zh-CN-XiaoshuangNeural','zh-CN','-8%','-5%'),
+ 'b3':('zh-CN-YunxiaNeural','zh-CN','-5%','-5%'),'b4':('zh-TW-YunJheNeural','zh-TW','-3%','+8%'),'g3':('zh-CN-XiaoshuangNeural','zh-CN','-8%','-5%'),
  'mom':('zh-TW-HsiaoYuNeural','zh-TW','-5%','0%'),'tch':('zh-TW-HsiaoChenNeural','zh-TW','-8%','-3%'),'dad':('zh-TW-YunJheNeural','zh-TW','-5%','-8%'),
  'sleep':('zh-TW-HsiaoChenNeural','zh-TW','-22%','-4%'),'hero':('zh-CN-YunxiaNeural','zh-CN','-5%','+5%'),
  'jin':('zh-TW-HsiaoYuNeural','zh-TW','-10%','-8%'),'ma':('zh-TW-HsiaoChenNeural','zh-TW','-18%','-22%'),'niu':('zh-TW-YunJheNeural','zh-TW','-10%','-18%')}
@@ -77,7 +77,7 @@ for (t,l,w) in sorted(items, key=lambda k:(items[k],k)):
     rand_used+=len(t)
   if i in ids: print('COLLIDE',key,ids[i]); continue
   ids[i]=key
-  v=VO[w] if w else (VO['en'] if l.startswith('en') else VO[''])
+  v=VO.get(w,VO['']) if w else (VO['en'] if l.startswith('en') else VO[''])
   rows.append([i,v[0],v[1],t,v[2],v[3]]); chars[w or l]+=len(t)
 json.dump(rows,open('audio/lines.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(rows),sum(len(r[3]) for r in rows),dict(chars))
