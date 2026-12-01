@@ -2634,6 +2634,12 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
 .cnl-duo { margin: 0 0 10px; background: #FFF8E6; border: 2px dashed #F2C66B; border-radius: 16px; padding: 8px 12px; font-size: 14px; line-height: 1.6; color: #5A4030; }
 .cnl-duo small { display: block; color: #8A7460; font-size: 11.5px; }
 .cnl-card.merge .cnl-pin i { opacity: 0; } .cnl-card.merge .cnl-pin { letter-spacing: -.1em; transition: letter-spacing .3s; }
+
+/* v147：試玩小視窗的方案說明、方案卡亮框 */
+.lock-plan{margin:-4px 0 12px;font-size:13.5px;font-weight:700;color:var(--muted,#5B6B7C)}
+#proBody .plan-row.hl{outline:3px solid var(--sun,#F7BD1E);outline-offset:2px;border-radius:12px}
+@media (prefers-reduced-motion: no-preference){#proBody .plan-row.hl{animation:planHl .6s ease-in-out 2 alternate}}
+@keyframes planHl{from{outline-color:var(--sun,#F7BD1E)}to{outline-color:transparent}}
 </style>
 </head>
 <body>
@@ -3800,6 +3806,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
       <h2 id="lockTitle">⭐ 這是進階版的關卡</h2>
       <p id="lockMsg">試玩已經用完囉！請爸爸媽媽到家長專區看看怎麼開啟。</p>
+      <p id="lockPlan" class="note lock-plan"></p>
       <div class="row-btns" style="justify-content:flex-start">
         <button id="lockParent" class="btn small" style="background:var(--math);box-shadow:0 5px 0 var(--math-deep)">請爸媽看看</button>
         <button id="lockClose" class="btn ghost small">先玩別的</button>
@@ -8234,7 +8241,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     if (overLimit()) { showRest(); return; }
     if (!canPlay(sub)) {
       const tr = trials();
-      if (tr[sub]) { showLock(); return; }
+      if (tr[sub]) { showLock(false, sub); return; }
       tr[sub] = Date.now(); store.set('trials', tr); drawPro();
     }
     const trial = !canPlay(sub);
@@ -10539,6 +10546,22 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
       return 0;
     } catch (e) { return 0; }
   }
+  // v147：方案表移到外面，試玩結束的小視窗也要用
+  const DDN_PLANS = [
+    ['標準版', 149, '45 個主題、英語單字卡 7 類', 1, false, 'std149'],
+    ['完整版', 299, '69 個主題，含 8 個跨能力挑戰、4 位朗讀小夥伴、每週學習報告、英語單字卡 12 類', 2, false, 'full299'],
+    ['完整版＋列印學習單', 399, '完整版全部，再加上列印學習單', 2, true, 'fullpr399'],
+    ['幼小銜接版', 399, '完整版全部，再加上 🎒 幼小銜接專區（22 個升小一主題），共 91 個主題、英語單字卡 16 類', 3, false, 'yx399'],
+    ['幼小銜接版＋列印學習單', 499, '幼小銜接版全部，再加上列印學習單和完整的 🌍 英語小學堂（22 類單字卡＋19 個英語主題）', 3, true, 'top499']];
+  // 這個主題最便宜包含在哪一個方案（DDN_PLANS 的索引）
+  function planFor(sub) {
+    if (/^ezl_/.test(sub || '')) { const t = (EZL_BY[sub.slice(4)] || {}).t || 1; return [0, 0, 1, 3, 4][t] ?? 4; }
+    if (ENZ.has(sub)) return 4;
+    if (YX.has(sub)) return 3;
+    if (FULL_ONLY.has(sub)) return 1;
+    return 0;
+  }
+  let lockPlanI = -1; // 從試玩小視窗進家長專區時，記住要亮哪一張方案卡
   function renderProBox() {
     const el = $('proBody'), lv = proLevel();
     const codeForm = `<label class="note" for="codeInput">已經有解鎖碼了？</label>
@@ -10549,14 +10572,9 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     const NAMES = ['', '標準版', '完整版', '幼小銜接版'];
     if (lv === 3 && pr) { el.innerHTML = '<p class="pro-ok">✅ 已經開啟幼小銜接版＋列印學習單，全部 91 個主題、🌍 英語小學堂和所有功能都可以使用，謝謝你的支持！</p><p class="note">開啟紀錄存在這台裝置。每組解鎖碼最多可以開 3 台裝置；換手機時，請到蝦皮聊聊，我們幫你移除舊裝置。</p>'; return; }
     const now = lv ? `<p class="pro-ok">✅ 已經開啟${NAMES[lv]}${pr ? '＋列印學習單' : ''}（${[0, 45, 69, 91][lv]} 個主題）。</p>` : '<p class="note">免費版的 25 個主題都可以一直玩。想玩更多，可以選這些方案：</p>';
-    const PLANS = [
-      ['標準版', 149, '45 個主題、英語單字卡 7 類', 1, false],
-      ['完整版', 299, '69 個主題，含 8 個跨能力挑戰、4 位朗讀小夥伴、每週學習報告、英語單字卡 12 類', 2, false],
-      ['完整版＋列印學習單', 399, '完整版全部，再加上列印學習單', 2, true],
-      ['幼小銜接版', 399, '完整版全部，再加上 🎒 幼小銜接專區（22 個升小一主題），共 91 個主題、英語單字卡 16 類', 3, false],
-      ['幼小銜接版＋列印學習單', 499, '幼小銜接版全部，再加上列印學習單和完整的 🌍 英語小學堂（22 類單字卡＋19 個英語主題）', 3, true]];
+    const PLANS = DDN_PLANS;
     el.innerHTML = now + `
-      <div class="plan-list">${PLANS.map(([n, p, d, l, ppr]) => { const have = lv >= l && (!ppr || pr) && !(l < lv && !ppr) ; return `<div class="plan-row${ppr ? ' pr' : ''}${l === 3 ? ' yx' : ''}${lv === l && pr === ppr ? ' cur' : ''}"><div><b>${n}</b><small>${d}</small></div><span class="plan-price">${lv === l && pr === ppr ? '目前方案' : 'NT$' + p}</span></div>`; }).join('')}</div>
+      <div class="plan-list">${PLANS.map(([n, p, d, l, ppr], pi) => { const have = lv >= l && (!ppr || pr) && !(l < lv && !ppr) ; return `<div data-pi="${pi}" class="plan-row${ppr ? ' pr' : ''}${l === 3 ? ' yx' : ''}${lv === l && pr === ppr ? ' cur' : ''}"><div><b>${n}</b><small>${d}</small></div><span class="plan-price">${lv === l && pr === ppr ? '目前方案' : 'NT$' + p}</span></div>`; }).join('')}</div>
       <p class="note">一次買斷，不用月費。每個鎖住的主題都可以先免費試玩 3 題。</p>
       <ol class="buy-steps"><li>在蝦皮下單，選要的方案</li><li>下單後，在蝦皮聊聊收到解鎖碼</li><li>回到這裡輸入解鎖碼，馬上開放</li></ol>
       ${buy}${codeForm}
@@ -10564,7 +10582,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     $('heroFromPro').onclick = () => openHero('b1');
     $('codeBtn').addEventListener('click', async () => {
       const got = await tryCode($('codeInput').value);
-      if (!got) { $('codeMsg').textContent = '解鎖碼不對，請檢查有沒有打錯（英文字母和數字）。'; return; }
+      if (!got) { track('code-fail/bad', '解鎖碼打錯'); $('codeMsg').textContent = '解鎖碼不對，請檢查有沒有打錯（英文字母和數字）。'; return; }
       if (got.hero) { if (await heroRedeem(got, $('codeMsg'), $('codeBtn'))) { $('codeMsg').textContent = '🎉 「我的主角」開啟成功！到「認識好朋友」幫孩子設計主角吧。'; renderProBox(); } return; }
       const nl = Math.max(got.lv, proLevel()), np = got.pr || store.get('printOK', false) === true;
       if (nl === proLevel() && np === canPrint()) { $('codeMsg').textContent = '這台裝置已經開啟這個方案了。'; return; }
@@ -10572,7 +10590,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
       $('codeBtn').disabled = true; $('codeMsg').textContent = '確認中，請稍等…';
       try { res = await askServer(got.id); } catch (e) { res = null; }
       $('codeBtn').disabled = false;
-      if (!res) { $('codeMsg').textContent = '第一次開啟需要連上網路，請確認網路後再按一次「開啟」。'; return; }
+      if (!res) { track('code-fail/offline', '開通時沒有網路'); $('codeMsg').textContent = '第一次開啟需要連上網路，請確認網路後再按一次「開啟」。'; return; }
       if (!res.ok) {
         track('code-reject-' + (res.reason || 'x'), '解鎖碼被拒絕');
         $('codeMsg').textContent = res.reason === 'full'
@@ -11540,7 +11558,10 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
       soundOn = true; say([['哪一個是紅色的蘋果？']]).then(() => { soundOn = wasOn; });
     }));
   }
-  function showLock(justEnded) { if (!justEnded) track('premium-locked', '進階主題試玩用完'); $('lockMsg').textContent = justEnded ? '試玩 3 題結束囉！想繼續玩，請爸爸媽媽到家長專區看看怎麼開啟。' : '試玩已經用完囉！請爸爸媽媽到家長專區看看怎麼開啟。'; $('lockSheet').hidden = false; }
+  function showLock(justEnded, sub) { if (!justEnded) track('premium-locked', '進階主題試玩用完');
+    sub = sub || (st && st.sub) || ''; lockPlanI = planFor(sub); const P = DDN_PLANS[lockPlanI];
+    $('lockPlan').textContent = `這個主題包含在【${P[0]} NT$${P[1]}】（永久使用、最多 3 台裝置）`;
+    track('lock-sheet/' + P[5], '看到方案：' + P[0]); $('lockMsg').textContent = justEnded ? '試玩 3 題結束囉！想繼續玩，請爸爸媽媽到家長專區看看怎麼開啟。' : '試玩已經用完囉！請爸爸媽媽到家長專區看看怎麼開啟。'; $('lockSheet').hidden = false; }
 
   /* ---------- 家長專區 ---------- */
   const SUBNAME = { playf: '一起玩・輸了也沒關係', coplay: '一起闖關', bond: '數的分合', digi: '3C 安全小衛士', want: '小小理財家', robot: '機器人指令大冒險', yxmirror: '幼小・鏡像字大挑戰', yxdict: '幼小・聽寫小考官', yxread: '幼小・應用題拆解', yx2big: '超前・1000 以內的數', yx2col: '超前・二位數直式加減', yx2mul: '超前・乘法入門', yx2time: '超前・時間進階', yx2unit: '超前・長度和重量', yx2rad: '超前・國字部首', yx2word: '超前・詞語進階', yx2read: '超前・短文閱讀', review: '錯題複習本', hero: '星光守護隊', pkmath: '星星樂園・數學闖關', pkcolor: '星星樂園・顏色分類', pkzy: '星星樂園・注音國字', pken: '星星樂園・英文', pklife: '星星樂園・生活和禮貌', pkemo: '星星樂園・情緒', pkpos: '星星樂園・方位', ezanimal: '英語・動物 Animals', ezfood: '英語・水果和食物 Food', ezcolor: '英語・顏色和形狀 Colors', eznum: '英語・數字 1–10 Numbers', ezbody: '英語・身體和衣服 Body', ezhello: '英語・打招呼和禮貌 Hello', ezcase: '英語・大寫小寫 Aa Bb', ezfirst: '英語・首音 First Sound', eznum2: '英語・數字 11–20', ezpeople: '英語・家人和職業 People', ezaction: '英語・動作和心情 Actions', ezsimon: '英語・聽指令 Simon Says', ezcvc: '英語・自然發音拼讀 Phonics', ezvowel: '英語・短母音 a e i o u', ezsight: '英語・常見字 Sight Words', ezsent: '英語・看圖選句子', ezqa: '英語・英文問答 Q&A', ezweek: '英語・星期月份天氣', ezstory: '英語・英文小故事 Story', xmcolor: '顏色數數記憶', xmshape: '形狀顏色找找看', xmplace: '聽指令擺放', xmday: '一天的時間表', xmpattern: '規律塗色', xmemo: '情緒小偵探', xmdots: '連點成圖', xmmirror: '對稱畫一半', xmshop: '幼小・購物清單記憶', xmengcolor: '幼小・英文顏色數數', yxzy: '幼小・注音符號', yxtone: '幼小・四聲聲調', yxspell: '幼小・注音拼讀', yxchar: '幼小・認國字', yxsimilar: '幼小・相似字', yxsent: '幼小・句子填空', yxpunct: '幼小・標點符號', yxlook: '幼小・看圖說話', yxstory: '幼小・聽故事', yxstroke: '幼小・國字筆順', yxtrace: '幼小・國字描寫', yxnum: '幼小・100 以內的數', yxcalc: '幼小・20 以內加減', yxword: '幼小・應用題', yxtime: '幼小・認識時間', yxmoney: '幼小・錢幣和買東西', yxmeasure: '幼小・長度比一比', yxstat: '幼小・統計圖表', yxcal: '幼小・星期和月份', yxschool: '幼小・校園生活', cn: '中文', zhuyin: '注音', en: '英文', abc: 'ABC 字母', math: '數一數', compare: '比大小', money: '認識錢幣', time: '時鐘', geo: '幾何', color: '顏色', position: '上下左右', odd: '哪個不一樣', memory: '記憶翻牌', life: '生活常識', addsub: '加減法', solid: '立體圖形', hide: '躲貓貓', logic: '推理', riddle: '猜謎', manners: '禮貌和交朋友', trash: '垃圾分類', spell: '注音拼音', words: '相反詞・量詞', story: '聽故事', ordinal: '第幾個', measure: '比長短', share: '平分', calendar: '星期和月份', spotdiff: '找不同', emotion: '認識情緒', body: '身體部位', jobs: '認識職業', seasons: '四季和穿衣', food: '健康飲食', trace: '描字練習', sequence: '排順序', match: '連連看', maze: '走迷宮', puzzle: '拼圖', coloring: '著色本', calm: '好好說不生氣', aten: '關注小超人', challenge: '綜合大考驗', cnword: '認詞語', mathpro: '數學先修', enspell: '英文拼字', clockpro: '時鐘進階', tracepro: '國字描寫', zhuyinpro: '注音拼讀進階', enphrase: '英文生活用語', enverb: '英文動作', wordpro: '應用題進階', patternpro: '規律進階', deduce: '邏輯推理', moneypro: '買東西找錢', cnsimilar: '相似字', sentence: '句子填空', storyseq: '故事排序', safety: '安全教育', science: '科學小常識', festival: '認識節日', animals: '動物知識', xmcopy: '照樣子塗圓點', tell: '看圖說故事', feel: '心情為什麼', together: '我和大家', habit: '生活自理', music: '聲音和節奏', place: '程度小測驗' };
@@ -12522,8 +12543,11 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
   $('reportBtn').addEventListener('click', () => openGate());
   $('lockClose').addEventListener('click', () => { $('lockSheet').hidden = true; });
   $('promoBtn').addEventListener('click', () => { track('promo-click', '首頁進階版介紹'); openGate(() => { renderReport(); show('report'); setTimeout(() => rtGo('proBox', { behavior: 'smooth' }), 100); }); });
-  document.addEventListener('click', e => { if (e.target && e.target.id === 'buyBtn') track('buy-click', '點了蝦皮購買'); });
-  $('lockParent').addEventListener('click', () => { $('lockSheet').hidden = true; openGate(() => { renderReport(); show('report'); setTimeout(() => rtGo('proBox', { behavior: 'smooth' }), 100); }); });
+  document.addEventListener('click', e => { if (e.target && e.target.id === 'buyBtn') { track('buy-click', '點了蝦皮購買'); const P = DDN_PLANS[lockPlanI]; if (P) track('buy-click/' + P[5], '從試玩小視窗點蝦皮：' + P[0]); } });
+  $('lockParent').addEventListener('click', () => { $('lockSheet').hidden = true; const P = DDN_PLANS[lockPlanI]; if (P) track('lock-parent/' + P[5], '家長點進方案：' + P[0]);
+    openGate(() => { renderReport(); show('report'); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => { rtGo('proBox', { behavior: calm ? 'auto' : 'smooth' }); const row = document.querySelector(`#proBody .plan-row[data-pi="${lockPlanI}"]`);
+        if (row) { row.classList.add('hl'); setTimeout(() => row.classList.remove('hl'), 2000); } }, 100); }); });
   $('restOk').addEventListener('click', () => { say([['你好棒，說到做到！']]); $('restOk').textContent = '你好棒，說到做到！'; $('restOk').disabled = true; });
   $('restUnlock').addEventListener('click', () => openGate(() => {
     const p = playToday(); p.unlocked += 10 * 60000; store.set('playToday', p); tipShown = false;
