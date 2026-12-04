@@ -1,0 +1,48 @@
+# 動動腦小學堂 iOS App：Codemagic 雲端打包設定
+# 這個檔案放在 GitHub repo 的「最外層」；App 的其他檔案放在 app/ 資料夾。
+# 只會在 Codemagic 網站上按「Start new build」時才打包（上傳網站不會自動觸發）。
+workflows:
+  ios-testflight:
+    name: 動動腦小學堂 iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    working_directory: app
+    integrations:
+      app_store_connect: DDN ASC Key          # 在 Codemagic「Team integrations → Developer Portal」加金鑰時取的名字，要一模一樣
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: tw.dongdongnao.kids
+      node: 22
+      xcode: latest
+    scripts:
+      - name: 安裝套件
+        script: npm install --no-audit --no-fund
+      - name: 準備網站檔案（App 版調整）
+        script: node prepare.js
+      - name: 產生 iOS 專案與圖示
+        script: |
+          npx cap add ios
+          npx @capacitor/assets generate --ios
+          npx cap sync ios
+      - name: 設定 Info.plist
+        script: |
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 吹氣小遊戲和看圖說故事錄音時，需要使用麥克風。錄音只存在這台裝置上，不會上傳。" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSMotionUsageDescription string 搖一搖小遊戲需要偵測裝置晃動。" "$PLIST"
+      - name: 設定版本號
+        script: |
+          PBX=ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" "$PBX"
+          sed -i '' "s/MARKETING_VERSION = [0-9.]*;/MARKETING_VERSION = 1.0.0;/g" "$PBX"
+      - name: 套用簽署設定
+        script: xcode-project use-profiles
+      - name: 打包 IPA
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
