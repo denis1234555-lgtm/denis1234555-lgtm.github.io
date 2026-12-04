@@ -1,0 +1,11 @@
+{
+  "appId": "tw.dongdongnao.kids",
+  "appName": "動動腦小學堂",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#FFF6E0",
+    "allowsLinkPreview": false,
+    "scrollEnabled": true
+  }
+}

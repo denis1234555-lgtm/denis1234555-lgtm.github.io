@@ -1,0 +1,18 @@
+{
+  "name": "ddn-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "動動腦小學堂 iOS App（Capacitor 外殼）",
+  "scripts": {
+    "prepare-web": "node prepare.js",
+    "sync": "node prepare.js && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.3.7",
+    "@capacitor/ios": "8.3.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.3.7",
+    "@capacitor/assets": "3.0.5"
+  }
+}
