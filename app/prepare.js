@@ -34,5 +34,56 @@ s = s.replace(/const DONATE_URL = '[^']*';/, "const DONATE_URL = '';");
 must('<head>', '<head>\n<script>window.DDN_APP = "ios";</script>');
 must("navigator.serviceWorker.register('sw.js')", "(window.DDN_APP ? Promise.resolve() : navigator.serviceWorker.register('sw.js'))");
 
+// 4 兒童類 App 不能有第三方統計：App 裡完全不載入 GoatCounter
+must("if(localStorage.getItem('ddn-nostat')==='1')return;", "if(localStorage.getItem('ddn-nostat')==='1'||window.DDN_APP)return;");
+
+// 5 App 版拿掉解鎖碼輸入畫面（之後改用 App 內購買）
+must('<p class="note">已經有解鎖碼的家長，在下面輸入就能開啟。</p>', '<p class="note">App 內購買功能準備中，敬請期待。</p>');
+must('<p class="hz-note">已經有 DDH 開頭主角解鎖碼的家長，在下面輸入就能開啟。</p>', '');
+must('</head>', '<style>.code-row,label[for="codeInput"],#codeMsg,.hz-code,#hzCodeMsg,#installCard{display:none!important}</style>\n</head>');
+
+// 6 家長驗證：打開外部連結、購買之前，要先答對大人才會的乘法題（Apple 兒童類規定）
+must('</body>', `<script>
+(function () {
+  var W = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  window.ddnParentGate = function () {
+    return new Promise(function (done) {
+      var a = 3 + Math.floor(Math.random() * 7), b = 3 + Math.floor(Math.random() * 7);
+      var m = document.createElement('div');
+      m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+      m.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px';
+      m.innerHTML = '<div style="background:#FFF6E0;border-radius:18px;padding:22px 20px;max-width:340px;width:100%;text-align:center;font-family:inherit;color:#4a3b2a">'
+        + '<h3 style="margin:0 0 6px">請家長回答</h3>'
+        + '<p style="margin:0 0 14px;font-size:15px">接下來的內容要請爸爸媽媽確認</p>'
+        + '<p style="margin:0 0 10px;font-size:20px;font-weight:700">' + W[a] + ' 乘以 ' + W[b] + ' 等於多少？</p>'
+        + '<input id="pgIn" type="number" inputmode="numeric" aria-label="答案" style="font-size:22px;width:120px;text-align:center;padding:6px;border-radius:10px;border:2px solid #c9b48a">'
+        + '<p id="pgMsg" style="min-height:20px;margin:8px 0;color:#b8341a;font-size:14px"></p>'
+        + '<div style="display:flex;gap:10px;justify-content:center"><button id="pgNo" class="btn ghost small">取消</button><button id="pgOk" class="btn small">確定</button></div></div>';
+      document.body.appendChild(m);
+      var input = m.querySelector('#pgIn'); setTimeout(function () { input.focus(); }, 50);
+      function end(ok) { m.remove(); done(ok); }
+      m.querySelector('#pgNo').onclick = function () { end(false); };
+      m.querySelector('#pgOk').onclick = function () {
+        if (+input.value === a * b) end(true);
+        else { m.querySelector('#pgMsg').textContent = '答案不對喔'; setTimeout(function () { end(false); }, 900); }
+      };
+      input.onkeydown = function (e) { if (e.key === 'Enter') m.querySelector('#pgOk').click(); };
+    });
+  };
+  // 所有連到外面網站的連結都先過家長驗證
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a[href]');
+    if (!el) return;
+    var href = el.getAttribute('href') || '';
+    if (!/^(https?:|mailto:|tel:)/i.test(href) || el.dataset.pgOk) return;
+    e.preventDefault(); e.stopPropagation();
+    window.ddnParentGate().then(function (ok) { if (ok) window.open(el.href, '_blank'); });
+  }, true);
+})();
+</script>
+</body>`);
+// 主角購買說明原本是「簡單加法」，App 版改用上面的家長驗證
+must('function hzPay() {', "function hzPay() { if (window.ddnParentGate) { window.ddnParentGate().then(function (ok) { if (ok) { $('hzPay').hidden = false; hzPayInfo(); } }); return; }");
+
 fs.writeFileSync(path.join(WWW, 'index.html'), s);
 console.log('www 準備完成：', fs.readdirSync(WWW).join(', '));
