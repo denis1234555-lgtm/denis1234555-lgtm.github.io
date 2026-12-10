@@ -31,6 +31,27 @@ workflows:
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 吹氣小遊戲和看圖說故事錄音時，需要使用麥克風。錄音只存在這台裝置上，不會上傳。" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :NSMotionUsageDescription string 搖一搖小遊戲需要偵測裝置晃動。" "$PLIST"
+      - name: 改用 iOS 27 規定的 Scene 啟動方式（修正一打開就閃退）
+        script: |
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Delete :UIApplicationSceneManifest" "$PLIST" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest dict" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UIApplicationSupportsMultipleScenes bool false" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations dict" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication array" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0 dict" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneConfigurationName string Default Configuration" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneDelegateClassName string \$(PRODUCT_MODULE_NAME).SceneDelegate" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneStoryboardFile string Main" "$PLIST"
+          grep -q "class SceneDelegate" ios/App/App/AppDelegate.swift || cat >> ios/App/App/AppDelegate.swift <<'SWIFT'
+
+          // iOS 27 起一定要用 Scene 啟動；畫面由 Info.plist 指定的 Main storyboard 自動載入
+          class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+              var window: UIWindow?
+          }
+          SWIFT
+          grep -n "SceneDelegate" ios/App/App/AppDelegate.swift
+          /usr/libexec/PlistBuddy -c "Print :UIApplicationSceneManifest" "$PLIST"
       - name: 設定版本號
         script: |
           PBX=ios/App/App.xcodeproj/project.pbxproj
@@ -45,4 +66,4 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false   # 只給內部測試（家人群組會自動收到新版），不送外部測試審核
