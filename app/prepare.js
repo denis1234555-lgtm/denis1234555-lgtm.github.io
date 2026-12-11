@@ -40,11 +40,40 @@ must("if(localStorage.getItem('ddn-nostat')==='1')return;", "if(localStorage.get
 // 5 App 版拿掉解鎖碼輸入畫面（之後改用 App 內購買）
 must('<p class="note">已經有解鎖碼的家長，在下面輸入就能開啟。</p>', '<p class="note">App 內購買功能準備中，敬請期待。</p>');
 must('<p class="hz-note">已經有 DDH 開頭主角解鎖碼的家長，在下面輸入就能開啟。</p>', '');
-must('</head>', '<style>.code-row,label[for="codeInput"],#codeMsg,.hz-code,#hzCodeMsg,#installCard{display:none!important}</style>\n</head>');
+must('</head>', `<style>
+/* App 版不顯示：解鎖碼輸入、放到桌面、方案價目表、統計開關 */
+.code-row,label[for="codeInput"],#codeMsg,.hz-code,#hzCodeMsg,#installCard,#installSheet,.plan-list,#lockPlan,label.nostat{display:none!important}
+/* iPhone 瀏海／動態島：全螢幕的畫面從狀態列下方開始，按鈕才不會被擋住 */
+#printView,.mb-ov,.mv-ov,.co-ov,.calm-ov,.eye-ov,.sl-ov,.hs-ov,.tl-ov,.pkx-dex{top:env(safe-area-inset-top,0px)!important}
+.pk-lock,.pk-ask,.al-show,.wcard,.fr-name,.hz-pay,.hz-pv,.cl-alb,.lv-ov,.co-lock,.tc-ov,.cert-ov,.kid-ov,.ls-ov,.move-box{padding-top:max(16px,env(safe-area-inset-top,0px))!important;padding-bottom:max(16px,env(safe-area-inset-bottom,0px))!important}
+#ddnSB{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#FFF6E0;z-index:2147483000;pointer-events:none}
+</style>
+</head>`);
+// 價目表拿掉後，說明文字也一起改
+must('免費版的 25 個主題都可以一直玩。想玩更多，可以選這些方案：', '免費版的 25 個主題都可以一直玩。');
+must('一次買斷，不用月費。每個鎖住的主題都可以先免費試玩 3 題。', '每個鎖住的主題都可以先免費試玩 3 題。');
+must("'<p class=\"note\">購買連結即將推出。</p>'", "''");
+
+// 5b App 版還沒有網站上的分級方案：價目、方案名稱都改成「進階版」，之後接 App 內訂閱
+must('<span>標準版 $149 開放 45 個主題；完整版 $299 有 69 個主題和跨能力挑戰；幼小銜接版 $399 再多 22 個升小一主題。想印紙本學習單，可以選含列印的方案。</span>', '<span>免費版 25 個主題可以一直玩。進階版有更多主題、跨能力挑戰、幼小銜接專區和列印學習單。</span>');
+must('🔒 開啟「完整版＋列印學習單」或「幼小銜接版＋列印學習單」，就能列印學習單', '🔒 開啟進階版就能列印學習單');
+must('<small class="note">⭐ 含列印的方案</small>', '<small class="note">⭐ 進階版</small>');
+must('⭐ 完整版</small>', '⭐ 進階版</small>');
+must('開啟完整版後，就能看到每週的學習報告', '開啟進階版後，就能看到每週的學習報告');
+must('🔒 完整版</span>', '🔒 進階</span>');
+must("'🔒 完整版'", "'🔒 進階'");
+must('這是「幼小銜接版」的內容', '這是進階版的內容');
+must('下面 19 個主題是「幼小銜接版＋列印學習單」的內容', '下面 19 個主題是進階版的內容');
+must("const EZL_TIER_NAME = ['免費版', '標準版', '完整版', '幼小銜接版', '幼小銜接版＋列印學習單'];", "const EZL_TIER_NAME = ['免費版', '進階版', '進階版', '進階版', '進階版'];");
+// 網站用語改成 App 用語
+must('紀錄只存在這台裝置的瀏覽器裡，換手機或清除瀏覽器資料就會不見。', '紀錄只存在這台裝置裡，刪除 App 就會不見。');
+must('換手機或清除瀏覽器資料前', '換手機或刪除 App 前');
+must('本網站的題目', '本 App 的題目');
 
 // 6 家長驗證：打開外部連結、購買之前，要先答對大人才會的乘法題（Apple 兒童類規定）
 must('</body>', `<script>
 (function () {
+  var sb = document.createElement('div'); sb.id = 'ddnSB'; document.body.appendChild(sb);
   var W = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
   window.ddnParentGate = function () {
     return new Promise(function (done) {
@@ -69,6 +98,20 @@ must('</body>', `<script>
       };
       input.onkeydown = function (e) { if (e.key === 'Enter') m.querySelector('#pgOk').click(); };
     });
+  };
+  // App 裡沒有「下載」：存圖、備份檔、PDF 一律改用 iPhone 的分享選單（可以存到檔案、照片或傳 LINE）
+  var blobs = {}, mk = URL.createObjectURL;
+  URL.createObjectURL = function (o) { var u = mk.call(URL, o); if (o instanceof Blob) blobs[u] = o; return u; };
+  function toast(t) { var d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);transform:translateX(-50%);z-index:99999;background:rgba(40,30,20,.88);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;max-width:86vw;text-align:center'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  function dataBlob(u) { var i = u.indexOf(','), meta = u.slice(5, i), b64 = /;base64/.test(meta), raw = b64 ? atob(u.slice(i + 1)) : decodeURIComponent(u.slice(i + 1)), a = new Uint8Array(raw.length); for (var k = 0; k < raw.length; k++) a[k] = raw.charCodeAt(k); return new Blob([a], { type: meta.split(';')[0] }); }
+  var oc = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (!this.hasAttribute('download')) return oc.call(this);
+    var u = this.href, b = blobs[u] || (/^data:/.test(u) ? dataBlob(u) : null);
+    if (!b) { toast('這個檔案在 App 裡沒辦法儲存'); return; }
+    var name = this.getAttribute('download') || 'file', f = new File([b], name, { type: b.type || 'application/octet-stream' });
+    if (navigator.canShare && navigator.share && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function () {});
+    else toast('這台裝置沒辦法儲存檔案');
   };
   // 所有連到外面網站的連結都先過家長驗證
   document.addEventListener('click', function (e) {
