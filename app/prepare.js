@@ -132,6 +132,7 @@ must('function hzPay() {', "function hzPay() { if (window.DDN_APP) { $('hzPay').
 // 7 App 內購買（訂閱進階版、我的主角）：家長專區那一格改由 iap.js 畫，購買結果套用到整個網站
 must('  function renderProBox() {\n', "  window.__ddnApply = () => { drawPro(); renderProBox(); renderWeekly(); renderVoices(); renderZone(); renderPrint(); HERO_REV++; heroSync(true); };\n  function renderProBox() {\n    if (window.DDN_APP && window.ddnIAPRender) { window.ddnIAPRender($('proBody'), { heroPaid: heroPaid(), openHero }); return; }\n");
 must('<div class="hz-price"><b>NT$39</b>', '<div class="hz-price"><b class="iapHeroPrice">NT$30</b>');
+must('每組主角解鎖碼最多可以設定 3 個名字，請確認名字再按完成。', '最多可以設定 3 個名字，請確認名字再按完成。');
 must('名字的語音只存在這台裝置，不會公開；每組解鎖碼最多可以設定 3 個名字', '名字的語音只存在這台裝置，不會公開；最多可以設定 3 個名字');
 must('一次買斷不是月費；這台裝置的每位小朋友都能各自設定', '買一次永久使用，不是月費；家人共享的裝置也能用');
 // 做名字專屬語音：App 版用 Apple 的購買紀錄代替主角解鎖碼
