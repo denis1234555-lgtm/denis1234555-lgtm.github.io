@@ -39,10 +39,10 @@ must("if(localStorage.getItem('ddn-nostat')==='1')return;", "if(localStorage.get
 
 // 5 App 版拿掉解鎖碼輸入畫面（之後改用 App 內購買）
 must('<p class="note">已經有解鎖碼的家長，在下面輸入就能開啟。</p>', '<p class="note">App 內購買功能準備中，敬請期待。</p>');
-must('<p class="hz-note">已經有 DDH 開頭主角解鎖碼的家長，在下面輸入就能開啟。</p>', '');
+must('<p class="hz-note">已經有 DDH 開頭主角解鎖碼的家長，在下面輸入就能開啟。</p>', '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0"><button class="btn small" data-iap="h" type="button">購買我的主角</button><button class="btn small ghost" data-iap="restore" type="button">恢復購買</button></div><p class="hz-note iapMsg" aria-live="polite"></p>');
 must('</head>', `<style>
 /* App 版不顯示：解鎖碼輸入、放到桌面、方案價目表、統計開關 */
-.code-row,label[for="codeInput"],#codeMsg,.hz-code,#hzCodeMsg,#installCard,#installSheet,.plan-list,#lockPlan,label.nostat{display:none!important}
+.code-row,label[for="codeInput"],#codeMsg,.hz-code,#hzCodeMsg,#installCard,#installSheet,.plan-list,#lockPlan,label.nostat,#rankBlock,.pk-card[data-g="rank"]{display:none!important}
 /* iPhone 瀏海／動態島：全螢幕的畫面從狀態列下方開始，按鈕才不會被擋住 */
 #printView,.mb-ov,.mv-ov,.co-ov,.calm-ov,.eye-ov,.sl-ov,.hs-ov,.tl-ov,.pkx-dex{top:env(safe-area-inset-top,0px)!important}
 .pk-lock,.pk-ask,.al-show,.wcard,.fr-name,.hz-pay,.hz-pv,.cl-alb,.lv-ov,.co-lock,.tc-ov,.cert-ov,.kid-ov,.ls-ov,.move-box{padding-top:max(16px,env(safe-area-inset-top,0px))!important;padding-bottom:max(16px,env(safe-area-inset-bottom,0px))!important}
@@ -126,7 +126,22 @@ must('</body>', `<script>
 </script>
 </body>`);
 // 主角購買說明原本是「簡單加法」，App 版改用上面的家長驗證
-must('function hzPay() {', "function hzPay() { if (window.ddnParentGate) { window.ddnParentGate().then(function (ok) { if (ok) { $('hzPay').hidden = false; hzPayInfo(); } }); return; }");
+must('function hzPay() {', "function hzPay() { if (window.DDN_APP) { $('hzPay').hidden = false; hzPayInfo(); return; }");
+
+
+// 7 App 內購買（訂閱進階版、我的主角）：家長專區那一格改由 iap.js 畫，購買結果套用到整個網站
+must('  function renderProBox() {\n', "  window.__ddnApply = () => { drawPro(); renderProBox(); renderWeekly(); renderVoices(); renderZone(); renderPrint(); HERO_REV++; heroSync(true); };\n  function renderProBox() {\n    if (window.DDN_APP && window.ddnIAPRender) { window.ddnIAPRender($('proBody'), { heroPaid: heroPaid(), openHero }); return; }\n");
+must('<div class="hz-price"><b>NT$39</b>', '<div class="hz-price"><b class="iapHeroPrice">NT$30</b>');
+must('名字的語音只存在這台裝置，不會公開；每組解鎖碼最多可以設定 3 個名字', '名字的語音只存在這台裝置，不會公開；最多可以設定 3 個名字');
+must('一次買斷不是月費；這台裝置的每位小朋友都能各自設定', '買一次永久使用，不是月費；家人共享的裝置也能用');
+// 做名字專屬語音：App 版用 Apple 的購買紀錄代替主角解鎖碼
+must("const key = store.get('heroKey', ''); if (!key) return { ok: false, reason: 'nokey' };", "const key = store.get('heroKey', ''), iap = window.DDN_APP ? (localStorage.getItem('ddn-heroJws') || '') : ''; if (!key && !iap) return { ok: false, reason: 'nokey' };");
+must("const q = new URLSearchParams({ act: 'voice', key, dev: devId(),", "const q = new URLSearchParams({ act: 'voice', key, iap: key ? '' : iap, dev: devId(),");
+must("limit: '這組主角解鎖碼已經設定過 3 個名字了（每組最多 3 個），需要再改的話，請聯絡我們。'", "limit: '已經設定過 3 個名字了（最多 3 個），需要再改的話，請聯絡我們。'");
+must("revoked: '這組主角解鎖碼已經停用。', full: '這組主角解鎖碼已經在 3 台裝置使用過了。', key: '主角解鎖碼不對，請重新輸入。'", "revoked: '這筆購買已經停用，請聯絡我們。', full: '這筆購買已經在 6 台裝置做過專屬語音了，請聯絡我們。', key: '確認購買紀錄失敗，請到家長專區按「恢復購買」後再試。'");
+must("if (r.reason === 'nokey') { pvAskKey(k, sayn); return; }", "if (r.reason === 'nokey') { if (window.DDN_APP) { window.ddnIAP && window.ddnIAP.restore(); r.reason = 'key'; } else { pvAskKey(k, sayn); return; } }");
+must("if (r.reason === 'key') store.set('heroKey', '');", "if (r.reason === 'key' && !window.DDN_APP) store.set('heroKey', '');");
+must('</body>', '<script>\n' + fs.readFileSync(path.join(__dirname, 'iap.js'), 'utf8') + '\n</script>\n</body>');
 
 fs.writeFileSync(path.join(WWW, 'index.html'), s);
 console.log('www 準備完成：', fs.readdirSync(WWW).join(', '));
