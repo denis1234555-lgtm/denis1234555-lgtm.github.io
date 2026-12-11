@@ -6,7 +6,7 @@
   var ID = { m: 'tw.dongdongnao.kids.pro.monthly', y: 'tw.dongdongnao.kids.pro.yearly', h: 'tw.dongdongnao.kids.hero' };
   var EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
   var PRIVACY = 'https://denis1234555-lgtm.github.io/privacy.html';
-  var S = { prod: {}, sub: '', subExp: '', hero: false, busy: false, msg: '' };
+  var S = { prod: {}, sub: '', subExp: '', subEnd: false, hero: false, busy: false, msg: '' };
   var set = function (k, v) { try { localStorage.setItem('ddn-' + k, JSON.stringify(v)); } catch (e) {} };
   var get = function (k, d) { try { var v = localStorage.getItem('ddn-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -16,16 +16,16 @@
 
   // 依照 Apple 的購買紀錄，算出這台裝置開了什麼
   function fromPurchases(list) {
-    var now = Date.now(), sub = '', exp = '', hero = false, heroJws = '';
+    var now = Date.now(), sub = '', exp = '', end = false, hero = false, heroJws = '';
     (list || []).forEach(function (t) {
       if (!t || t.revocationDate) return;
       if (t.productIdentifier === ID.h) { hero = true; if (t.jwsRepresentation) heroJws = t.jwsRepresentation; return; }
       if (t.productIdentifier === ID.m || t.productIdentifier === ID.y) {
         var live = t.isActive !== false && (!t.expirationDate || new Date(t.expirationDate).getTime() > now);
-        if (live && (!sub || t.productIdentifier === ID.y)) { sub = t.productIdentifier; exp = t.expirationDate || ''; }
+        if (live && (!sub || t.productIdentifier === ID.y)) { sub = t.productIdentifier; exp = t.expirationDate || ''; end = t.willCancel === true || !!(t.renewalInfo && t.renewalInfo.willAutoRenew === false); }
       }
     });
-    S.sub = sub; S.subExp = exp; S.hero = hero;
+    S.sub = sub; S.subExp = exp; S.subEnd = end; S.hero = hero;
     set('proLevel', sub ? 3 : 0); set('printOK', !!sub); set('heroIAP', hero);
     if (heroJws) try { localStorage.setItem('ddn-heroJws', heroJws.split('.')[1] || ''); } catch (e) {}
     if (!hero) try { localStorage.removeItem('ddn-heroJws'); } catch (e) {}
@@ -77,10 +77,10 @@
   // 家長專區「進階版」那一格（取代網站版的方案表＋解鎖碼）
   window.ddnIAPRender = function (el, c) {
     var yP = price('y', 'NT$690'), mP = price('m', 'NT$90'), hP = price('h', 'NT$30');
-    var exp = S.subExp ? new Date(S.subExp) : null, expT = exp && !isNaN(exp) ? (exp.getMonth() + 1) + '/' + exp.getDate() : '';
+    var exp = S.subExp ? new Date(S.subExp) : null, pad = function (n) { return (n < 10 ? '0' : '') + n; }, expT = exp && !isNaN(exp) ? (exp.getMonth() + 1) + '/' + exp.getDate() + ' ' + pad(exp.getHours()) + ':' + pad(exp.getMinutes()) : '';
     var top = S.sub
       ? '<p class="pro-ok">✅ 已開啟進階版（' + (S.sub === ID.y ? '年訂閱' : '月訂閱') + '），全部主題、幼小銜接專區、英語小學堂和列印學習單都可以使用。</p>'
-        + (expT ? '<p class="note">下次續訂日：' + expT + '。可以隨時取消，取消後用到期滿為止。</p>' : '')
+        + (expT ? (S.subEnd ? '<p class="note">已經取消續訂，可以用到 ' + expT + '，之後回到免費版（星星和紀錄都會保留）。</p>' : '<p class="note">下次續訂：' + expT + '。可以隨時取消，取消後用到期滿為止。</p>') : '')
         + '<button class="btn small ghost" data-iap="manage" type="button">管理或取消訂閱</button>'
       : '<p class="note">免費版的 25 個主題都可以一直玩。開啟進階版，就能玩全部主題、幼小銜接專區、英語小學堂，還能列印學習單。每個鎖住的主題都可以先免費試玩 3 題。</p>'
         + '<div class="iap-list" style="display:flex;flex-direction:column;gap:8px">'
