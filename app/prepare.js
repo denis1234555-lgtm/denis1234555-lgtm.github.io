@@ -146,3 +146,39 @@ must('</body>', '<script>\n' + fs.readFileSync(path.join(__dirname, 'iap.js'), '
 
 fs.writeFileSync(path.join(WWW, 'index.html'), s);
 console.log('www 準備完成：', fs.readdirSync(WWW).join(', '));
+
+// 8 修正 iPad 購買失敗（Apple 審查 2.1(b)）：購買外掛原本呼叫 product.purchase(options:)，
+//   沒有指定購買視窗要顯示在哪個畫面；改用 Scene 啟動後，iPad 上會跳錯誤。
+//   iOS 17 以上改成 purchase(confirmIn: 目前的畫面, options:)。
+{
+  const SW = path.join(__dirname, 'node_modules/@capgo/native-purchases/ios/Sources/NativePurchasesPlugin/NativePurchasesPlugin.swift');
+  let w = fs.readFileSync(SW, 'utf8');
+  if (!w.includes('ddnPurchaseScene')) {
+    const OLD = 'let result = try await product.purchase(options: purchaseOptions)';
+    if (!w.includes(OLD)) throw new Error('prepare.js 找不到購買外掛要改的地方：' + OLD);
+    w = w.replace('import StoreKit\n', 'import StoreKit\nimport UIKit\n');
+    w = w.replace(OLD, [
+      'let result: Product.PurchaseResult',
+      '                if #available(iOS 17.0, *), let scene = self.ddnPurchaseScene() {',
+      '                    result = try await product.purchase(confirmIn: scene, options: purchaseOptions)',
+      '                } else {',
+      '                    result = try await product.purchase(options: purchaseOptions)',
+      '                }'
+    ].join('\n'));
+    w += [
+      '',
+      '// 動動腦小學堂：找出目前顯示中的畫面，讓購買視窗顯示在上面（iPad 需要）',
+      'extension NativePurchasesPlugin {',
+      '    @MainActor func ddnPurchaseScene() -> UIWindowScene? {',
+      '        if let s = self.bridge?.viewController?.view.window?.windowScene { return s }',
+      '        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }',
+      '        return scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first',
+      '    }',
+      '}',
+      ''
+    ].join('\n');
+    fs.writeFileSync(SW, w);
+  }
+  if (!fs.readFileSync(SW, 'utf8').includes('purchase(confirmIn: scene')) throw new Error('購買外掛修正沒有套用');
+  console.log('購買外掛已修正：iPad 購買視窗指定畫面');
+}

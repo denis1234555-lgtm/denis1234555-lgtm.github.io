@@ -52,14 +52,23 @@
     var ok = window.ddnParentGate ? await window.ddnParentGate() : false;
     if (!ok) return;
     S.busy = true; say('正在連到 App Store，請稍等…');
+    var opt = { productIdentifier: ID[k], productType: k === 'h' ? 'inapp' : 'subs', quantity: 1 };
+    var skip = function (e) { return /cancel|pending|deferred|ask/i.test(String((e && (e.message || e.code)) || '')); };
     try {
-      await NP.purchaseProduct({ productIdentifier: ID[k], productType: k === 'h' ? 'inapp' : 'subs', quantity: 1 });
+      try { await NP.purchaseProduct(opt); }
+      catch (e1) {
+        // 第一次沒成功（不是按取消）：重新向 App Store 取得商品，再試一次
+        if (skip(e1)) throw e1;
+        await loadProducts();
+        await new Promise(function (r) { setTimeout(r, 800); });
+        await NP.purchaseProduct(opt);
+      }
       await refresh();
       say(k === 'h' ? '🎉 「我的主角」開啟成功！到主角設計室幫孩子設計主角吧。' : '🎉 進階版開啟成功！全部主題都可以玩了，謝謝你的支持。');
       if (k === 'h') { var P = document.getElementById('hzPay'); if (P) P.hidden = true; }
     } catch (e) {
       var m = String((e && (e.message || e.code)) || '');
-      say(/cancel/i.test(m) ? '已經取消，沒有扣款。' : /pending|deferred|ask/i.test(m) ? '購買正在等待核准（例如「購買前詢問」），核准後會自動開啟。' : '購買沒有完成，沒有扣款。請稍後再試。');
+      say(/cancel/i.test(m) ? '已經取消，沒有扣款。' : /pending|deferred|ask/i.test(m) ? '購買正在等待核准（例如「購買前詢問」），核准後會自動開啟。' : '購買沒有完成，沒有扣款。請確認已登入 Apple ID、網路正常後再試一次。' + (m ? '（' + m.slice(0, 80) + '）' : ''));
     }
     S.busy = false; apply();
   }
