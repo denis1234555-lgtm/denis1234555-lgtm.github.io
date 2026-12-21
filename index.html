@@ -2692,7 +2692,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
   </defs>
 </svg>
 
-<svg id="scnDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="scnWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><filter id="scnGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 -1.1 .62"/></filter><filter id="feWC" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9" result="p"/><feColorMatrix in="p" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.45" result="pa"/><feComposite in="pa" in2="d" operator="in" result="pm"/><feComposite in="pm" in2="d" operator="arithmetic" k2=".34" k3="1" result="light"/><feMorphology in="d" operator="erode" radius="1.4" result="er"/><feComposite in="d" in2="er" operator="out" result="edge"/><feColorMatrix in="edge" type="matrix" values=".62 0 0 0 0  0 .58 0 0 0  0 0 .55 0 0  0 0 0 .5 0" result="edk"/><feMerge result="m"><feMergeNode in="light"/><feMergeNode in="edk"/></feMerge><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 -1 .56" result="ga"/><feComposite in="ga" in2="d" operator="in" result="gm"/><feMerge><feMergeNode in="m"/><feMergeNode in="gm"/></feMerge></filter><radialGradient id="scnVig" cx=".5" cy=".45" r=".75"><stop offset=".65" stop-color="#7A5A40" stop-opacity="0"/><stop offset="1" stop-color="#7A5A40" stop-opacity=".16"/></radialGradient></defs></svg>
+<svg id="scnDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="scnWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><filter id="scnGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1"/></filter><filter id="feWC" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9" result="p"/><feColorMatrix in="p" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.45" result="pa"/><feComposite in="pa" in2="d" operator="in" result="pm"/><feComposite in="pm" in2="d" operator="arithmetic" k2=".34" k3="1" result="light"/><feMorphology in="d" operator="erode" radius="1.4" result="er"/><feComposite in="d" in2="er" operator="out" result="edge"/><feColorMatrix in="edge" type="matrix" values=".62 0 0 0 0  0 .58 0 0 0  0 0 .55 0 0  0 0 0 .5 0" result="edk"/><feMerge result="m"><feMergeNode in="light"/><feMergeNode in="edk"/></feMerge><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 -1 .56" result="ga"/><feComposite in="ga" in2="d" operator="in" result="gm"/><feMerge><feMergeNode in="m"/><feMergeNode in="gm"/></feMerge></filter><radialGradient id="scnVig" cx=".5" cy=".45" r=".75"><stop offset=".65" stop-color="#7A5A40" stop-opacity="0"/><stop offset="1" stop-color="#7A5A40" stop-opacity=".16"/></radialGradient></defs></svg>
 <main class="wrap">
   <header class="top">
     <div class="brand">
@@ -4065,11 +4065,11 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { name: '文具', items: [['✏️', '鉛筆'], ['📏', '尺'], ['✂️', '剪刀'], ['📎', '迴紋針'], ['🖍️', '蠟筆'], ['📒', '筆記本'], ['📐', '三角板']] }
   ];
   const LIFE = [
-    { sc: 'street|b1 120 stand plain|mom 200 stand smile f|e 🚦 290 70 40', e: '🚦', q: '紅燈亮了，要怎麼做？', a: [['✋', '停下來等'], ['🏃', '快跑過去'], ['🚶', '慢慢走過去']], why: '紅燈要停下來，等綠燈再走', lv: 1 },
-    { sc: 'street|e 🌧️ 150 40 50|b1 140 stand plain', e: '🌧️', q: '下雨天出門，要帶什麼？', a: [['☂️', '雨傘'], ['🕶️', '太陽眼鏡'], ['🎈', '氣球']], why: '下雨要帶雨傘', lv: 1 },
+    { sc: 'street.0|ob zebra 108 0 1|ob carwait 278 0 .8|ob tlight 204 100 1|mom 44 stand smile|b1 90 stand plain', e: '🚦', q: '紅燈亮了，要怎麼做？', a: [['✋', '停下來等'], ['🏃', '快跑過去'], ['🚶', '慢慢走過去']], why: '紅燈要停下來，等綠燈再走', lv: 1 },
+    { sc: 'street.1|ob rain 0 0 1|b1 160 think plain', e: '🌧️', q: '下雨天出門，要帶什麼？', a: [['☂️', '雨傘'], ['🕶️', '太陽眼鏡'], ['🎈', '氣球']], why: '下雨要帶雨傘', lv: 1 },
     { sc: 'street|e ❄️ 60 40 26|e ❄️ 240 70 22|b2 150 cower sad', e: '🥶', q: '天氣好冷，要穿什麼？', a: [['🧥', '外套'], ['🩳', '短褲'], ['🩴', '拖鞋']], why: '天氣冷要穿外套', lv: 1 },
-    { sc: 'night.1|b1 120 stand sleepy|e 🛏️ 250 158 60', e: '🌙', q: '晚上睡覺前，要做什麼？', a: [['🪥', '刷牙'], ['🍭', '吃糖果'], ['📺', '看電視']], why: '睡覺前要刷牙', lv: 1 },
-    { sc: 'table|b1 120 stand happy|e 🍚 160 130 30', e: '🍚', q: '吃飯前，要先做什麼？', a: [['🧼', '洗手'], ['🎮', '玩遊戲'], ['🛏️', '睡覺']], why: '吃飯前要洗手', lv: 1 },
+    { sc: 'night.0|ob stars 0 0 1|ob bed 236 178 1|b1 110 stand sleepy', e: '🌙', q: '晚上睡覺前，要做什麼？', a: [['🪥', '刷牙'], ['🍭', '吃糖果'], ['📺', '看電視']], why: '睡覺前要刷牙', lv: 1 },
+    { sc: 'table.0|b1 120 stand happy|e 🍚 160 130 24', e: '🍚', q: '吃飯前，要先做什麼？', a: [['🧼', '洗手'], ['🎮', '玩遊戲'], ['🛏️', '睡覺']], why: '吃飯前要洗手', lv: 1 },
     { e: '🐟', q: '魚住在哪裡？', a: [['🌊', '水裡'], ['🌳', '樹上'], ['🌵', '沙漠']], why: '魚住在水裡', lv: 1 },
     { e: '🐦', q: '小鳥的家在哪裡？', a: [['🌳', '樹上'], ['🌊', '水裡'], ['🧊', '冰上']], why: '小鳥住在樹上', lv: 1 },
     { sc: 'bedroom|b2 150 stand sick|e 🌡️ 177 108 16', e: '🤒', q: '生病了，要去哪裡？', a: [['🏥', '醫院'], ['🏫', '學校'], ['🎡', '遊樂園']], why: '生病要去看醫生', lv: 1 },
@@ -4084,8 +4084,8 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'park|e ☀️ 278 34 50|b1 140 stand plain|ml M172 80q5 7 0 12', e: '😎', q: '太陽很大，出門要戴什麼？', a: [['🧢', '帽子'], ['🧤', '手套'], ['🧣', '圍巾']], why: '太陽大要戴帽子', lv: 1 },
     { sc: 'room|g2 140 hold happy|e 🍬 140 138 26|e 🦷 196 80 26', e: '🍬', q: '吃完糖果，要做什麼？', a: [['🪥', '刷牙'], ['🍭', '再吃一顆'], ['🛌', '直接睡覺']], why: '吃完糖果要刷牙', lv: 1 },
     { sc: 'street|b1 120 think plain|mom 200 stand smile f', e: '🚸', q: '過馬路，要走哪裡？', a: [['🦓', '斑馬線'], ['🚗', '車子中間'], ['🧱', '圍牆上面']], why: '過馬路要走斑馬線', lv: 1 },
-    { sc: 'room|b1 130 reach surprise|e 🔌 210 150 30', e: '🔌', q: '可以用手指摸插座嗎？', a: [['🙅', '不可以'], ['👍', '可以'], ['🤷', '不知道']], why: '插座有電，不可以摸', lv: 1 },
-    { sc: 'kitchen|b1 140 reach plain|e 🍲 230 82 34|ml M222 58q-6-8 0-16 M238 58q-6-8 0-16', e: '🍳', q: '爐子上的鍋子很燙，怎麼辦？', a: [['🙅', '不要碰'], ['✋', '用手摸摸看'], ['🤸', '在旁邊跳']], why: '很燙的東西不要碰', lv: 1 },
+    { sc: 'room.0|ob outlet 216 148 1.15|b1 140 reach surprise', e: '🔌', q: '可以用手指摸插座嗎？', a: [['🙅', '不可以'], ['👍', '可以'], ['🤷', '不知道']], why: '插座有電，不可以摸', lv: 1 },
+    { sc: 'kitchen.0|ob stove 258 100 1.1|ob pot 287 96 .8|b1 150 reach plain', e: '🍳', q: '爐子上的鍋子很燙，怎麼辦？', a: [['🙅', '不要碰'], ['✋', '用手摸摸看'], ['🤸', '在旁邊跳']], why: '很燙的東西不要碰', lv: 1 },
     { e: '🥛', q: '牛奶是從哪裡來的？', a: [['🐮', '乳牛'], ['🐔', '母雞'], ['🐟', '魚']], why: '牛奶來自乳牛', lv: 1 },
     { e: '🥚', q: '雞蛋是誰生的？', a: [['🐔', '母雞'], ['🐮', '乳牛'], ['🐷', '小豬']], why: '雞蛋是母雞生的', lv: 1 },
     { sc: 'room|g1 110 stand smile|e 🧸 180 176 26|e 🚗 220 178 24|e 🧱 260 180 22', e: '🧸', q: '玩完玩具，要怎麼做？', a: [['📦', '收好'], ['🗑️', '丟掉'], ['🛋️', '放在地上']], why: '玩完玩具要收好', lv: 1 },
@@ -4095,11 +4095,11 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { e: '👮', q: '遇到危險要找警察，打哪個電話？', a: [['📞', '110'], ['📞', '119'], ['📞', '123']], why: '找警察打 110', num: true, lv: 2 },
     { sc: 'pool|b1 110 run happy', e: '🏊', q: '可以自己去游泳池玩水嗎？', a: [['👨‍👧', '要大人陪'], ['🏃', '自己去'], ['🌙', '晚上偷偷去']], why: '玩水一定要有大人陪', lv: 2 },
     { e: '🥤', q: '喝完的寶特瓶要丟哪裡？', a: [['♻️', '資源回收'], ['🍂', '廚餘'], ['🗑️', '一般垃圾']], why: '寶特瓶可以回收', lv: 2 },
-    { sc: 'park|e ⛈️ 130 40 50|b2 120 run scared|e 🏠 252 130 80', e: '⛈️', q: '打雷的時候，要待在哪裡？', a: [['🏠', '屋子裡'], ['🌳', '大樹下'], ['🏖️', '海邊']], why: '打雷要待在屋子裡', lv: 2 },
+    { sc: 'park.0|ob storm 0 0 1|b2 120 run scared|e 🏠 252 130 80', e: '⛈️', q: '打雷的時候，要待在哪裡？', a: [['🏠', '屋子裡'], ['🌳', '大樹下'], ['🏖️', '海邊']], why: '打雷要待在屋子裡', lv: 2 },
     { sc: 'kitchen|g2 130 hold happy|e 🍎 130 138 28', e: '🍎', q: '吃水果前，要先做什麼？', a: [['🚰', '洗乾淨'], ['🧦', '放進襪子'], ['🐶', '給小狗聞']], why: '水果要先洗乾淨', lv: 2 },
     { sc: 'bath|e 🚽 236 140 64|b2 120 stand smile', e: '🚽', q: '上完廁所，要做什麼？', a: [['🧼', '洗手'], ['🍪', '吃餅乾'], ['🏃', '直接跑走']], why: '上完廁所要洗手', lv: 1 },
     { e: '🌙', q: '晚上要做什麼？', a: [['😴', '睡覺'], ['🏊', '去游泳'], ['🏫', '去上學']], why: '晚上要好好睡覺', lv: 1 },
-    { sc: 'table|b1 120 stand smile|e 🍽️ 140 130 30|e 🥣 190 130 26', e: '🍽️', q: '吃完飯，碗盤要怎麼辦？', a: [['🧽', '拿去洗'], ['🙈', '藏起來'], ['🛏️', '放床上']], why: '吃完飯可以幫忙收碗', lv: 1 },
+    { sc: 'table.0|b1 120 stand smile|e 🍽️ 162 130 24|e 🥣 78 130 24', e: '🍽️', q: '吃完飯，碗盤要怎麼辦？', a: [['🧽', '拿去洗'], ['🙈', '藏起來'], ['🛏️', '放床上']], why: '吃完飯可以幫忙收碗', lv: 1 },
     { e: '🐱', q: '貓咪喜歡吃什麼？', a: [['🐟', '魚'], ['🥕', '紅蘿蔔'], ['🍭', '棒棒糖']], why: '貓咪喜歡吃魚', lv: 1 },
     { e: '🐰', q: '兔子喜歡吃什麼？', a: [['🥕', '紅蘿蔔'], ['🦴', '骨頭'], ['🍔', '漢堡']], why: '兔子喜歡吃紅蘿蔔', lv: 1 },
     { e: '🌧️', q: '下雨後，地上會出現什麼？', a: [['💧', '水窪'], ['⛄', '雪人'], ['🔥', '火']], why: '下雨後會有水窪', lv: 1 }
@@ -4182,7 +4182,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'room|g1 150 hold plain|e 🎁 150 144 34|e 🎈 230 76 32|e 🎈 76 76 28', e: '🎁', q: '生日收到禮物，心情會怎樣？', a: [['😄', '開心'], ['😢', '難過'], ['😠', '生氣']], lv: 1 },
     { sc: 'room|b1 140 stand plain|e 🤖 200 174 30 80', e: '🧸', q: '心愛的玩具壞掉了，心情會怎樣？', a: [['😢', '難過'], ['😄', '開心'], ['😲', '驚訝']], lv: 1 },
     { sc: 'room|b2 110 stand plain|e 🧱 186 176 24 30|e 🧱 212 170 24 -20|e 🧱 198 154 24 60|bro 270 push laugh f', e: '🧱', q: '辛苦堆好的積木被推倒了，心情會怎樣？', a: [['😠', '生氣'], ['😄', '開心'], ['😪', '想睡覺']], lv: 1 },
-    { sc: 'night|b1 170 stand plain', e: '⛈️', q: '晚上打雷好大聲，心情會怎樣？', a: [['😨', '害怕'], ['😄', '開心'], ['😪', '想睡覺']], lv: 1 },
+    { sc: 'night.0|ob bolt 59 60 1|b1 170 stand plain', e: '⛈️', q: '晚上打雷好大聲，心情會怎樣？', a: [['😨', '害怕'], ['😄', '開心'], ['😪', '想睡覺']], lv: 1 },
     { sc: 'park|g2 130 stand plain|e 🍦 196 176 30 150', e: '🍦', q: '冰淇淋掉到地上了，心情會怎樣？', a: [['😢', '難過'], ['😄', '開心'], ['😲', '驚訝']], lv: 1 },
     { sc: 'field|b1 160 hold plain|e 🏆 160 136 30', e: '🏆', q: '比賽得到第一名，心情會怎樣？', a: [['😄', '開心'], ['😢', '難過'], ['😨', '害怕']], lv: 1 },
     { sc: 'room|b1 70 stand plain|g1 180 up happy f|b3 252 up happy f|e 🎉 216 46 30', e: '🎉', q: '一開門，大家突然大喊生日快樂，心情會怎樣？', a: [['😲', '驚訝'], ['😢', '難過'], ['😠', '生氣']], lv: 2 },
@@ -4197,7 +4197,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'doctor|b2 110 stand plain|tch 230 hold smile f|e 💉 230 128 30', e: '💉', q: '要打針了，心情可能會怎樣？', a: [['😨', '害怕'], ['😄', '開心'], ['😪', '想睡覺']], lv: 1 },
     { sc: 'beach|g2 120 stand plain|e 🪣 200 176 40|e 🐚 250 186 26', e: '🏖️', q: '要去海邊玩了，心情會怎樣？', a: [['😄', '開心'], ['😢', '難過'], ['😠', '生氣']], lv: 1 },
     { sc: 'room|b1 100 stand plain|e 📄 174 140 30 20|e 📄 204 150 26 -30|bro 262 stand laugh f', e: '🖍️', q: '畫好的圖被弟弟撕破了，心情會怎樣？', a: [['😠', '生氣'], ['😄', '開心'], ['😪', '想睡覺']], lv: 1 },
-    { sc: 'night.1|g1 150 stand plain|e 🛏️ 252 158 60', e: '🌙', q: '玩了一整天，晚上眼睛快閉起來，心情會怎樣？', a: [['😪', '想睡覺'], ['😠', '生氣'], ['😲', '驚訝']], lv: 1 },
+    { sc: 'night.0|ob stars 0 0 1|ob bed 236 178 1|g1 120 stand plain', e: '🌙', q: '玩了一整天，晚上眼睛快閉起來，心情會怎樣？', a: [['😪', '想睡覺'], ['😠', '生氣'], ['😲', '驚訝']], lv: 1 },
     { sc: 'street|b1 90 cry cry|g2 186 wave smile f|e 🚚 270 150 64|e 📦 230 178 26', e: '👋', q: '好朋友要搬家了，心情會怎樣？', a: [['😢', '難過'], ['😄', '開心'], ['😲', '驚訝']], lv: 1 },
     { sc: 'room|b2 110 stand plain|e 📦 200 160 44|e 🐸 200 118 34', e: '🎁', q: '打開盒子，跳出一隻玩具青蛙，心情會怎樣？', a: [['😲', '驚訝'], ['😢', '難過'], ['😪', '想睡覺']], lv: 1 }
   ];
@@ -4369,7 +4369,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'park|b1 140 stand tongue|ml M172 80q5 7 0 12 M110 80q-5 7 0 12|e ☀️ 278 34 40', e: '🥵', q: '口渴了，最好喝什麼？', a: [['💧', '白開水'], ['🥤', '含糖飲料'], ['🧋', '珍珠奶茶']], lv: 1 },
     { e: '💪', q: '每天要多吃什麼，身體才會健康？', a: [['🥦', '蔬菜水果'], ['🍬', '糖果'], ['🍟', '炸薯條']], lv: 1 },
     { e: '🦷', q: '吃太多糖果，牙齒會怎樣？', a: [['😖', '蛀牙'], ['💪', '變強壯'], ['✨', '變白']], lv: 2 },
-    { sc: 'table|b1 120 stand happy|e 🍚 130 134 28|e 🥦 172 130 24', e: '🍽️', q: '吃飯的時候，要怎麼吃比較好？', a: [['🥗', '什麼都吃一點'], ['🍬', '只吃甜的'], ['🍟', '只吃炸的']], lv: 2 },
+    { sc: 'table.1|b1 120 stand happy|e 🍚 162 134 24|e 🥦 78 130 24', e: '🍽️', q: '吃飯的時候，要怎麼吃比較好？', a: [['🥗', '什麼都吃一點'], ['🍬', '只吃甜的'], ['🍟', '只吃炸的']], lv: 2 },
     { e: '🛌', q: '晚上睡覺前，可以吃什麼？', a: [['🥛', '一杯牛奶'], ['🍭', '一大堆糖果'], ['🥤', '汽水']], lv: 2 }
   ];
   const ORD_FACES = ['🐶', '🐱', '🐰', '🐻', '🐼', '🐸', '🐵', '🐷', '🦁', '🐯', '🐮', '🐔'];
@@ -4388,7 +4388,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
   // 動作：a=兩隻手的手掌位置、l=兩隻腳、r=身體傾斜
   const SCN_POSE = {
     stand: { a: [[-22, -34], [22, -34]] }, wave: { a: [[-22, -34], [30, -94]] }, up: { a: [[-30, -92], [30, -92]] },
-    stop: { a: [[-22, -34], [44, -72]], palm: 1 }, kneel: { sit: 3, a: [[-20, -14], [20, -14]] }, crawl: { crawl: 1, a: [] }, hand: { a: [[-22, -34], [16, -116]] },
+    stop: { a: [[-22, -34], [44, -72]], palm: 1 }, kneel: { sit: 3, a: [[-20, -14], [20, -14]] }, crawl: { crawl: 1, a: [] }, hand: { a: [[-22, -34], [30, -118]] },
  raise: { a: [[-22, -34], [42, -122]] }, reach: { a: [[-22, -34], [46, -62]] }, give: { a: [[30, -50], [36, -58]] },
     push: { a: [[42, -66], [44, -52]], r: 10, l: [[-16, 0], [8, 0]] }, hit: { a: [[-26, -62], [48, -74]], r: 6 },
     grab: { a: [[38, -60], [40, -46]], r: 6 }, run: { a: [[-26, -64], [24, -30]], l: [[-20, -4], [14, 0]], r: 12 },
@@ -4400,7 +4400,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     hips: { a: [[-18, -40], [18, -40]] }, sit: { sit: 1, a: [[-24, -14], [24, -14]] }, sitcry: { sit: 1, a: [[-9, -70], [9, -70]] },
     sitreach: { sit: 1, a: [[-24, -14], [40, -60]] }, seat: { sit: 2, a: [[-6, -40], [10, -40]] }, cane: { a: [[-22, -34], [26, -30]], cane: 1 }, sleep: { lie: 1 },
     clap: { a: [[-3, -56], [3, -56]] }, jump: { a: [[-30, -94], [30, -94]], l: [[-14, -6], [14, -6]], dy: -22 }, dance: { a: [[-32, -92], [30, -42]], l: [[-14, 0], [12, -12]], r: -6 },
-    tnose: { a: [[-22, -34], [3, -82]] }, teye: { a: [[-22, -34], [9, -90]] }, tear: { a: [[-22, -34], [25, -88]] }, thead: { a: [[-14, -108], [14, -108]] },
+    tnose: { a: [[-22, -34], [3, -82]] }, teye: { a: [[-22, -34], [9, -90]] }, tear: { a: [[-22, -34], [25, -88]] }, thead: { a: [[-26, -104], [26, -104]] },
     tarm: { a: [[-22, -34], [-15, -50]] }, tleg: { a: [[-22, -34], [9, -16]], ru: 18 }, eat: { a: [[-10, -46], [5, -76]] }, sitdown: { sit: 2, a: [[-6, -40], [10, -40]] },
     belly: { a: [[-6, -42], [6, -42]] }, run2: { a: [[-22, -30], [26, -66]], l: [[-2, 0], [24, -8]], r: 12 }, side: { a: [[-34, -48], [34, -48]] }, back: { a: [[-24, -36], [24, -36]], back: 1 }, beckon: { a: [[-22, -34], [-36, -80]] }, listen: { a: [[-22, -34], [26, -84]], top: 1 },
     // v138 律動操動作
@@ -5123,7 +5123,8 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     const dress = type === 1 || type === 2 || type === 5, pants = C ? C.legs : type === 4 ? '#6B7785' : type === 6 ? '#3D4652' : '#4A6FA5';
     const head = mm => C ? scnHead2(C, hair, P.back ? '__back' : mm) : scnHead(hair, type, mm), shoe = C && C.shoe ? C.shoe : C && (C.sock || C.heel) ? (C.heel || '#5A4A44') : I, hand = (hx, hy) => C ? `<circle cx="${hx}" cy="${hy}" r="5.5" fill="${C.skin}" stroke="${SCN_INK}" stroke-width="2.4"/>` : scnHand(hx, hy);
     const sleeve = C && C.sleeve ? C.sleeve : C && C.fit === 'pinafore' ? '#fff' : shirt;
-    let s = '';
+    const lay = (ax, ay) => (P.top && ax > 0) || (ay < -66 && ay > -100 && Math.abs(ax) < 30) ? 2 : (Math.abs(ax) < 22 && ay > -66 && ay < -18) ? 1 : 0; // 0 身體後 1 身體前 2 頭前
+    let s = '', aF = '', aT = '';
     if (P.lie) {
       return `<g transform="translate(${x} ${y}) scale(${flip ? -k : k} ${k})"><rect x="-58" y="-26" width="104" height="26" rx="12" fill="#9FD3F5" stroke="${I}" stroke-width="2.6"/><g transform="translate(46 -8) rotate(-90)">${head('sleepy')}</g></g>`;
     }
@@ -5139,29 +5140,29 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     if (P.sit === 3) {
       s += scnLimb(-6, -4, -4, 6, pants, 10) + scnLimb(6, -4, 4, 6, pants, 10) + scnLimb(-4, 6, -30, 6, pants, 10) + scnLimb(4, 6, -24, 6, pants, 10) + `<ellipse cx="-33" cy="4" rx="5" ry="6" fill="${I}"/>`;
       s += `<g transform="translate(0 22)">`;
-      P.a.forEach(([ax, ay]) => { s += scnLimb(ax < 0 ? -13 : 13, -56, ax, ay - 22, sleeve, 8) + hand(ax, ay - 22); });
-      s += body + head(mood) + '</g>';
+      P.a.forEach(([ax, ay]) => { const t = scnLimb(ax < 0 ? -13 : 13, -56, ax, ay - 22, sleeve, 8) + hand(ax, ay - 22), L = lay(ax, ay); if (L === 2) aT += t; else if (L === 1) aF += t; else s += t; });
+      s += body + aF + head(mood) + aT + '</g>';
       return `<g transform="translate(${x} ${y}) scale(${flip ? -k : k} ${k})">${s}</g>`;
     }
     if (P.sit === 2) {
       s += scnLimb(-4, -12, 22, -12, pants, 10) + scnLimb(4, -10, 26, -10, pants, 10) + scnLimb(22, -12, 22, 6, pants, 10) + scnLimb(26, -10, 28, 6, pants, 10) + `<ellipse cx="27" cy="8" rx="8" ry="5" fill="${I}"/><ellipse cx="33" cy="8" rx="8" ry="5" fill="${I}"/>`;
       s += `<g transform="translate(0 14)">`;
-      P.a.forEach(([ax, ay]) => { s += scnLimb(ax < 0 ? -13 : 13, -56, ax, ay, sleeve, 8) + hand(ax, ay); });
-      s += body + head(mood) + '</g>';
+      P.a.forEach(([ax, ay]) => { const t = scnLimb(ax < 0 ? -13 : 13, -56, ax, ay, sleeve, 8) + hand(ax, ay), L = lay(ax, ay); if (L === 2) aT += t; else if (L === 1) aF += t; else s += t; });
+      s += body + aF + head(mood) + aT + '</g>';
     } else if (P.sit) {
       s += scnLimb(-4, -2, 34, 4, pants, 10) + scnLimb(4, -2, 40, -4, pants, 10) + `<ellipse cx="40" cy="4" rx="5" ry="8" fill="${I}"/><ellipse cx="46" cy="-4" rx="5" ry="8" fill="${I}"/>`;
       s += `<g transform="translate(0 14)">`;
-      P.a.forEach(([ax, ay]) => { s += scnLimb(ax < 0 ? -13 : 13, -56, ax, ay - 14, sleeve, 8) + hand(ax, ay - 14); });
-      s += body + head(mood) + '</g>';
+      P.a.forEach(([ax, ay]) => { const t = scnLimb(ax < 0 ? -13 : 13, -56, ax, ay - 14, sleeve, 8) + hand(ax, ay - 14), L = lay(ax, ay); if (L === 2) aT += t; else if (L === 1) aF += t; else s += t; });
+      s += body + aF + head(mood) + aT + '</g>';
     } else {
       const rkOn = SCN_RANK && (look === 'b1' || look === 'g1'); if (rkOn) s += rkAcc(SCN_RANK, 'back');
       if (C && C.under) s += C.under;
       (P.l || [[-8, 0], [8, 0]]).forEach(([lx, ly, kx, ky]) => { s += (kx != null ? scnLimb(kx < 0 ? -7 : 7, -26, kx, ky, pants, 10) + scnLimb(kx, ky, lx, ly - 4, pants, 10) : scnLimb(lx < 0 ? -7 : 7, -26, lx, ly - 4, pants, 10)) + `${C && C.sock ? `<path d="M${lx - 4} ${ly - 9}h8" stroke="${C.sock}" stroke-width="6" stroke-linecap="round"/>` : ''}<ellipse cx="${lx}" cy="${ly}" rx="${P.tip ? 5 : 8}" ry="${P.tip ? 6 : 5}" fill="${shoe}"/>`; });
       if (C && C.bot) s += C.bot;
       if (P.ru) s += `<g transform="rotate(${P.ru} 0 -26)">`;
-      let armTop = ''; P.a.forEach(([ax, ay]) => { const t = scnLimb(ax < 0 ? -13 : 13, -56, ax, ay, sleeve, 8) + (P.palm && ax > 0 ? scnPalm(ax, ay, C ? C.skin : SCN_SKIN) : hand(ax, ay)); if (P.top && ax > 0) armTop += t; else s += t; });
+      P.a.forEach(([ax, ay]) => { const t = scnLimb(ax < 0 ? -13 : 13, -56, ax, ay, sleeve, 8) + (P.palm && ax > 0 ? scnPalm(ax, ay, C ? C.skin : SCN_SKIN) : hand(ax, ay)), L = lay(ax, ay); if (L === 2) aT += t; else if (L === 1) aF += t; else s += t; });
       if (P.cane) s += `<path d="M26 -30V0" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/><path d="M26 -30q0-8 -8-8" fill="none" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/>`;
-      s += body + (rkOn ? rkAcc(SCN_RANK, 'front') : '') + head(mood) + (rkOn ? rkAcc(SCN_RANK, 'top') : '') + armTop + (P.ru ? '</g>' : '');
+      s += body + (rkOn ? rkAcc(SCN_RANK, 'front') : '') + aF + head(mood) + (rkOn ? rkAcc(SCN_RANK, 'top') : '') + aT + (P.ru ? '</g>' : '');
       if (P.fx) s += P.fx; // top：右手畫在臉前面（噓、聽）
     }
     return `<g transform="translate(${x} ${y + (P.dy || 0) * k}) scale(${flip ? -k : k} ${k}) rotate(${P.r || 0})">${P.dy ? `<ellipse cx="0" cy="${-P.dy + 2}" rx="20" ry="4" fill="#000" opacity=".12"/>` : ''}${s}</g>`;
@@ -5191,6 +5192,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
   const SCN_SHELF = (x, y, w) => { let b = `<rect x="${x}" y="${y}" width="${w}" height="70" rx="4" fill="#C98B55" stroke="#9A6436" stroke-width="3"/>`; const cols = ['#F57E7E', '#7CC4F5', '#FFC93C', '#8ED07A', '#B9A2F0', '#FF9DB8']; for (let r = 0; r < 2; r++) for (let i = 0; i * 9 + 6 < w - 4; i++) b += `<rect x="${x + 4 + i * 9}" y="${y + 6 + r * 34}" width="7" height="${24 - (i % 3) * 3}" transform="translate(0 ${(i % 3) * 3})" fill="${cols[(i + r * 2) % 6]}"/>`; return b + `<path d="M${x} ${y + 35}h${w}" stroke="#9A6436" stroke-width="3"/>`; };
   const SCN_CLOCK = (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#9AA8B6" stroke-width="4"/><path d="M${x} ${y}v-9M${x} ${y}h7" stroke="#2B2633" stroke-width="2.5" stroke-linecap="round"/>`;
   const SCN_BUNT = (y, cols) => `<path d="M0 ${y}q160 22 320 0" fill="none" stroke="#B9A07E" stroke-width="2"/>` + Array.from({ length: 9 }, (_, i) => { const x = 18 + i * 36, yy = y + 9 * Math.sin(Math.PI * x / 320) + 2; return `<path d="M${x - 9} ${yy}h18l-9 16z" fill="${cols[i % cols.length]}"/>`; }).join('');
+  const SCN_BED = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})"><rect x="-70" y="-62" width="18" height="70" rx="6" fill="#C98B55" stroke="${SCN_INK}" stroke-width="2.6"/><rect x="-54" y="-22" width="124" height="32" rx="6" fill="#E9CFA4" stroke="${SCN_INK}" stroke-width="2.6"/><rect x="-64" y="8" width="10" height="12" fill="#9A6436"/><rect x="60" y="8" width="10" height="12" fill="#9A6436"/><path d="M-50 -22q0-12 12-12h60q18 0 36 12v16H-50z" fill="#9BC9F2" stroke="${SCN_INK}" stroke-width="2.6" stroke-linejoin="round"/><g fill="#fff" opacity=".85"><circle cx="-20" cy="-14" r="3"/><circle cx="4" cy="-20" r="3"/><circle cx="28" cy="-12" r="3"/><circle cx="14" cy="-6" r="2.4"/><circle cx="-34" cy="-6" r="2.4"/></g><path d="M-50 -16h98" stroke="#fff" stroke-width="3" opacity=".6"/><rect x="-50" y="-40" width="30" height="16" rx="7" fill="#fff" stroke="${SCN_INK}" stroke-width="2.2"/></g>`;
   const SCN_BGV = {
     park: [
       SCN_SKY + SCN_TREE(20) + SCN_GRASS(),
@@ -5234,7 +5236,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     bath: ['<rect width="320" height="220" fill="#E8F6FA"/><g stroke="#CDE7EF" stroke-width="2">' + Array.from({ length: 8 }, (_, i) => `<path d="M${i * 40} 0v168"/>`).join('') + Array.from({ length: 5 }, (_, i) => `<path d="M0 ${i * 40}h320"/>`).join('') + '</g><rect x="200" y="40" width="70" height="54" rx="10" fill="#DFF3FF" stroke="#9AA8B6" stroke-width="4"/><rect x="190" y="110" width="90" height="20" rx="8" fill="#fff" stroke="#9AA8B6" stroke-width="3"/><path d="M235 110v-10h8" stroke="#9AA8B6" stroke-width="4" fill="none"/><rect y="168" width="320" height="52" fill="#BFDDE6"/>'],
     beach: [SCN_SKYC('#D8F0FF', 268) + SCN_CLOUD(40, 30, 1) + '<rect y="104" width="320" height="56" fill="#5FB8E8"/><path d="M0 112q20-6 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M0 150q160-14 320 0V220H0z" fill="#F6DDA0"/>'],
     field: [SCN_SKY + '<rect y="130" width="320" height="90" fill="#E07B53"/><g stroke="#fff" stroke-width="3"><path d="M0 150h320M0 176h320M0 204h320"/></g><path d="M0 130h320" stroke="#7DC56E" stroke-width="10"/>'],
-    bedroom: [SCN_ROOM('#FFF0F4', '#E7CDB0') + SCN_WIN(130, 34) + '<rect x="214" y="128" width="100" height="40" rx="6" fill="#B9A2F0" stroke="#8C74C9" stroke-width="3"/><rect x="214" y="104" width="16" height="64" rx="5" fill="#C98B55"/><rect x="236" y="116" width="34" height="16" rx="7" fill="#fff" stroke="#C9C1E6" stroke-width="2"/>'],
+    bedroom: [SCN_ROOM('#FFF0F4', '#E7CDB0') + SCN_WIN(130, 34) + SCN_BED(258, 150, .85)],
     garden: [SCN_SKY + SCN_GRASS('#C2E8A6') + '<g stroke="#D9B98C" stroke-width="5">' + Array.from({ length: 11 }, (_, i) => `<path d="M${10 + i * 30} 128v44"/>`).join('') + '<path d="M0 140h320"/></g>' + [30, 70, 110, 210, 250, 290].map((x, i) => SCN_FLOWER(x, 186 + (i % 2) * 8, ['#FF9DB8', '#FFC93C', '#B9A2F0', '#F57E7E'][i % 4])).join('')],
     zoo: [SCN_SKY + SCN_GRASS('#CDE7A8') + '<g stroke="#8B5A2B" stroke-width="5"><path d="M180 120h140M180 146h140"/>' + Array.from({ length: 5 }, (_, i) => `<path d="M${190 + i * 30} 110v66"/>`).join('') + '</g>' + SCN_TREE(40, 1, '#7DC56E')],
     pool: [SCN_SKY + '<rect y="150" width="320" height="70" fill="#F1E6D2"/><rect x="150" y="160" width="170" height="60" fill="#6EC6F0"/><path d="M160 178q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>'],
@@ -5272,6 +5274,38 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
   }
   // v91：不用 emoji、直接畫的小物件（emoji 的牙刷斜放在臉上像叉叉）
   const SCN_OBJ = {
+    // v155 生活常識情境圖新物件：紅綠燈、斑馬線、等待的車、整片的雨、插座、瓦斯爐、床、星星
+    // 紅綠燈：燈桿在人行道邊，red=1 紅燈亮、2 綠燈亮
+    tlight: (x, y, k, ex = []) => { const on = ex[0] === 'g' ? 2 : 0, lamp = (cy, c, lit) => `<circle cx="0" cy="${cy}" r="8" fill="${lit ? c : '#3A3F4B'}" stroke="${SCN_INK}" stroke-width="2"/>` + (lit ? `<circle cx="0" cy="${cy}" r="14" fill="${c}" opacity=".28"/><circle cx="-3" cy="${cy - 3}" r="2.5" fill="#fff" opacity=".7"/>` : '');
+    return `<g transform="translate(${x} 0) scale(${k || 1})"><path d="M0 ${y}V186" stroke="${SCN_INK}" stroke-width="7" stroke-linecap="round"/><path d="M0 ${y}V186" stroke="#8A93A3" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="0" cy="187" rx="12" ry="4" fill="${SCN_INK}" opacity=".25"/><g transform="translate(0 ${y})"><rect x="-15" y="-66" width="30" height="76" rx="9" fill="#3A3F4B" stroke="${SCN_INK}" stroke-width="2.6"/><path d="M-15 -62h30M-15 -40h30M-15 -18h30" stroke="#1F232B" stroke-width="2" opacity=".6"/>${lamp(-50, '#F25C4A', on === 0)}${lamp(-28, '#FFC93C', false)}${lamp(-6, '#4CC86A', on === 2)}</g></g>`; },
+    // 斑馬線：橫過馬路的白色粗條（馬路在 y 168～220）
+    zebra: (x, y, k) => { let s = ''; for (let i = 0; i < 7; i++) s += `<rect x="${x - 78 + i * 24}" y="172" width="14" height="44" rx="3" fill="#fff" opacity=".92"/>`; return `<g>${s}<path d="M${x - 92} 170H${x + 92}" stroke="#fff" stroke-width="2" opacity=".5"/></g>`; },
+    // 等待的汽車（停在斑馬線前，車頭朝左）
+    carwait: (x, y, k) => `<g transform="translate(${x} 0) scale(${k || 1})"><path d="M-78 176q0-16 12-18l16-24q5-6 14-6h58q9 0 14 6l14 24q22 2 22 18v10q0 6-6 6h-138q-6 0-6-6z" fill="#F5A64B" stroke="${SCN_INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-46 134h30v22h-42zM-8 134h36l16 22h-52z" fill="#D8EEFA" stroke="${SCN_INK}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="-48" cy="190" r="12" fill="#3A3F4B" stroke="${SCN_INK}" stroke-width="2.4"/><circle cx="48" cy="190" r="12" fill="#3A3F4B" stroke="${SCN_INK}" stroke-width="2.4"/><circle cx="-48" cy="190" r="4.5" fill="#C9D1DA"/><circle cx="48" cy="190" r="4.5" fill="#C9D1DA"/><rect x="-84" y="166" width="10" height="8" rx="2" fill="#FFF1B8" stroke="${SCN_INK}" stroke-width="1.8"/></g>`,
+    // 整片的雨：灰雲 + 斜雨線 + 地上水窪
+    rain: (x, y, k) => { let d = ''; for (let i = 0; i < 26; i++) { const rx = 6 + (i * 37) % 320, ry = 20 + (i * 53) % 120; d += `M${rx} ${ry}l-5 14`; }
+    const cloud = (cx, cy, s) => `<g transform="translate(${cx} ${cy}) scale(${s})"><path d="M-30 14c-10 0-12-12-2-14c0-10 14-14 20-6c6-12 24-12 30-2c10-4 20 4 16 12c8 2 8 10 0 10z" fill="#C9D3DC" stroke="${SCN_INK}" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+    return `<rect width="320" height="168" fill="#6E7E90" opacity=".22"/>${cloud(52, 30, 1.5)}${cloud(170, 18, 1.3)}${cloud(280, 30, 1)}<path d="${d}" stroke="#5FA7E6" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><ellipse cx="70" cy="206" rx="34" ry="6" fill="#8FC7EE" opacity=".8"/><ellipse cx="250" cy="210" rx="26" ry="5" fill="#8FC7EE" opacity=".8"/><path d="M60 204q10-4 20 0M240 208q8-3 16 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>`; },
+    // 插座：牆上的插座面板（在小朋友伸手搆得到的高度），旁邊有小電花提醒
+    outlet: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})"><rect x="-16" y="-20" width="32" height="40" rx="5" fill="#F7F3EA" stroke="${SCN_INK}" stroke-width="2.4"/><rect x="-11" y="-15" width="22" height="30" rx="3" fill="#E6DFD2"/><path d="M-4 -9v6M4 -9v6M-4 3v6M4 3v6" stroke="${SCN_INK}" stroke-width="2.6" stroke-linecap="round"/><g fill="#FFC93C" stroke="${SCN_INK}" stroke-width="1.6" stroke-linejoin="round"><path d="M24 -26l-6 10h6l-5 10 12-13h-6l5-7z"/><path d="M-30 -8l-4 7h4l-3 7 8-9h-4l3-5z"/></g></g>`,
+    // 瓦斯爐：放在流理台上，一口爐有火，鍋子用原本的 pot 擺上去
+    stove: (x, y, k, ex = []) => { const fire = ex[0] !== 'off'; return `<g transform="translate(${x} ${y}) scale(${k || 1})"><rect x="-56" y="-6" width="112" height="14" rx="4" fill="#9AA8B6" stroke="${SCN_INK}" stroke-width="2.4"/><ellipse cx="-26" cy="-6" rx="18" ry="5" fill="#3A3F4B" stroke="${SCN_INK}" stroke-width="2"/><ellipse cx="26" cy="-6" rx="18" ry="5" fill="#3A3F4B" stroke="${SCN_INK}" stroke-width="2"/>${fire ? `<ellipse cx="26" cy="-8" rx="30" ry="9" fill="#FF8A3D" opacity=".45"/><g fill="#FFB13D" stroke="#E8582C" stroke-width="1.4" stroke-linejoin="round"><path d="M-2 -8q0-8 5-11q-1 6 4 8q2-5 1-10q6 4 4 13z"/><path d="M44 -8q0-8 5-11q-1 6 4 8q2-5 1-10q6 4 4 13z"/><path d="M20 -6q-2-8 2-13q0 6 4 8q1-5 0-9q6 5 4 14z"/><path d="M34 -6q-2-8 2-13q0 6 4 8q1-5 0-9q6 5 4 14z"/></g>` : ''}<circle cx="-40" cy="12" r="4" fill="#3A3F4B" stroke="${SCN_INK}" stroke-width="1.6"/><circle cx="40" cy="12" r="4" fill="#3A3F4B" stroke="${SCN_INK}" stroke-width="1.6"/><circle cx="-40" cy="12" r="1.2" fill="#fff"/><circle cx="40" cy="12" r="1.2" fill="#F25C4A"/></g>`; },
+    // 床：床頭板、枕頭、有圖案的被子、床腳
+    bed: (x, y, k) => SCN_BED(x, y, k),
+    // 星星：夜空補幾顆星（night.0 窗外已經有月亮）
+    stars: (x, y, k) => [[120, 18], [200, 40], [260, 22], [300, 60], [150, 70], [230, 90]].map(([sx, sy]) => `<path transform="translate(${sx} ${sy})" d="M0 -5l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#FFE07A" opacity=".9"/>`).join(''),
+    // 杯子（喝水、喝牛奶）：直接畫，不受「物品不能遮臉」規則影響，可以拿到嘴邊
+    cup: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})"><path d="M-9 -14h18l-2 26h-14z" fill="#EAF6FF" stroke="${SCN_INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-7.5 -4h15l-1.4 15h-12.2z" fill="#fff"/><path d="M-9 -14h18" stroke="${SCN_INK}" stroke-width="2.2"/></g>`,
+    // 洗手台：盆子、水龍頭、水滴
+    basin: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})"><rect x="-6" y="-72" width="12" height="40" rx="3" fill="#C9D1DA" stroke="${SCN_INK}" stroke-width="2.2"/><path d="M-30 -30h60l-4 14q-2 8-10 8h-32q-8 0-10-8z" fill="#fff" stroke="${SCN_INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-20 -8h40v8h-40z" fill="#C9D1DA" stroke="${SCN_INK}" stroke-width="2"/><path d="M-8 0v26M8 0v26" stroke="#C9D1DA" stroke-width="5"/><path d="M0 -40q-10 0-10 6" fill="none" stroke="${SCN_INK}" stroke-width="2.4" stroke-linecap="round"/><path d="M-10 -36q0-2 0 0" /><path d="M-10 -32q-3 6 0 8q3-2 0-8z" fill="#5AB4F0"/><path d="M-10 -22q-3 6 0 8q3-2 0-8z" fill="#5AB4F0" opacity=".7"/></g>`,
+    // 小綠人：行人號誌（綠色走路小人在閃）
+    walk: (x, y, k) => `<g transform="translate(${x} 0) scale(${k || 1})"><path d="M0 ${y}V186" stroke="${SCN_INK}" stroke-width="7" stroke-linecap="round"/><path d="M0 ${y}V186" stroke="#8A93A3" stroke-width="3.5" stroke-linecap="round"/><g transform="translate(0 ${y})"><rect x="-20" y="-58" width="40" height="58" rx="6" fill="#3A3F4B" stroke="${SCN_INK}" stroke-width="2.6"/><rect x="-14" y="-52" width="28" height="22" rx="3" fill="#2A2E38"/><rect x="-14" y="-26" width="28" height="22" rx="3" fill="#1E4D2B"/><g fill="#5CE37A"><circle cx="-1" cy="-22" r="2.6"/><path d="M-3 -18h4l3 6-2 1-2-3v4l3 5-2 1-3-5-2 5-2-1 2-7v-4l-3 3-2-1z"/></g><rect x="-14" y="-26" width="28" height="22" rx="3" fill="#5CE37A" opacity=".18"/><path d="M-28 -16l-6-2M-28 -8l-6 2M28 -16l6-2M28 -8l6 2" stroke="#5CE37A" stroke-width="2.2" stroke-linecap="round"/></g></g>`,
+    // 暴風雨：整片的雨加上閃電（打雷題）
+    storm: (x, y, k) => { let d = ''; for (let i = 0; i < 26; i++) { const rx = 6 + (i * 37) % 320, ry = 30 + (i * 53) % 110; d += `M${rx} ${ry}l-5 14`; }
+      const cloud = (cx, cy, sc) => `<g transform="translate(${cx} ${cy}) scale(${sc})"><path d="M-30 14c-10 0-12-12-2-14c0-10 14-14 20-6c6-12 24-12 30-2c10-4 20 4 16 12c8 2 8 10 0 10z" fill="#8E9AAA" stroke="${SCN_INK}" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+      return `<rect width="320" height="168" fill="#4A5668" opacity=".3"/>${cloud(52, 30, 1.5)}${cloud(170, 18, 1.4)}${cloud(282, 30, 1.3)}<path d="M176 32l-14 26h12l-10 28 28-36h-13l9-18z" fill="#FFE07A" stroke="#E8A400" stroke-width="2" stroke-linejoin="round"/><path d="${d}" stroke="#5FA7E6" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>`; },
+    // 窗外閃電：晚上房間的窗戶亮起閃電，旁邊有聲音線
+    bolt: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})"><rect x="-26" y="-22" width="52" height="42" rx="4" fill="#FFF6CC" opacity=".55"/><path d="M4 -20l-12 18h10l-8 20 20-26h-10l6-12z" fill="#FFE07A" stroke="#E8A400" stroke-width="2" stroke-linejoin="round"/><path d="M34 -14q8 8 0 16M42 -20q14 14 0 28" fill="none" stroke="#FFE07A" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></g>`,
     // v151 🛝 公園與出門安全：遊具、賣場、居家物件（ex = 後面多的參數，例如坐在鞦韆上的小朋友）
     zone: (x, w, k) => `<g transform="translate(${x} 0)"><path d="M${-w / 2} 174H${w / 2}M${-w / 2} 202H${w / 2}" stroke="#F2C12E" stroke-width="5" stroke-dasharray="14 9" stroke-linecap="round"/><path d="M${-w / 2} 174V202M${w / 2} 174V202" stroke="#F2C12E" stroke-width="5" stroke-linecap="round"/></g>`,
     swing: (x, a, k, ex = []) => { const I = SCN_INK, kid = ex[0] ? scnPerson(ex[0], x, 158, 'seat', ex[1] || 'happy', ex[2] === 'f', .62) : '';
@@ -5374,7 +5408,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
       else if (t[0] === 'l') out += `<path d="M${t[1]} ${t[2]}Q${(+t[1] + +t[3]) / 2} ${Math.max(+t[2], +t[4]) + 20} ${t[3]} ${t[4]}" fill="none" stroke="#5E6670" stroke-width="2"/>`;
       else { const pz = scnPerson(t[0], +t[1], t[5] ? +t[5] : ground, t[2] || 'stand', t[3] || 'smile', t[4] === 'f', +t[6] || 1); out += t[7] ? `<g transform="rotate(${t[7]} ${t[1]} ${t[5] || ground})">${pz}</g>` : pz; }
     });
-    out += fg + later.join('') + (!SCN_BGV[bg] || !SCN_BGV[bg].join('') ? '' : '<rect width="320" height="220" fill="url(#scnVig)" pointer-events="none"/><rect width="320" height="220" filter="url(#scnGrain)" opacity=".3" pointer-events="none"/>');
+    out += fg + later.join('') + (!SCN_BGV[bg] || !SCN_BGV[bg].join('') ? '' : '<rect width="320" height="220" fill="url(#scnVig)" pointer-events="none"/><rect width="320" height="220" filter="url(#scnGrain)" opacity=".12" style="mix-blend-mode:overlay" pointer-events="none"/>');
     return `<svg class="${cls || 'scn'}" viewBox="${vb || '0 0 320 220'}" role="img" aria-hidden="true">${out}</svg>`;
   }
   // 行為小場景：把「打人、推人、搶玩具…」畫成兩個人的小插圖
@@ -5682,7 +5716,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'pool|g1 110 stand plain|e 🛟 230 176 40', e: '🩱', q: '有人要碰你泳衣蓋住的地方，怎麼辦？', a: [['🙅', '大聲說不要，告訴爸媽'], ['🤫', '保守秘密'], ['😶', '不敢說']], why: '泳衣蓋住的地方是你的身體隱私，誰都不可以碰，一定要告訴爸媽', lv: 1 },
     { sc: 'room|e 🛗 214 116 116|b2 100 stand plain', e: '🛗', q: '坐電梯的時候，要怎麼做？', a: [['🧍', '站好不亂按'], ['🤸', '跳來跳去'], ['✋', '手放門縫']], lv: 1 },
     { sc: 'kitchen|b1 130 reach happy|e 💊 206 90 22|e 💊 228 92 18', e: '💊', q: '看到像糖果的藥丸，可以吃嗎？', a: [['🙅', '不可以，要問大人'], ['😋', '可以吃'], ['🤫', '偷偷吃']], lv: 1 },
-    { sc: 'room|e 🪑 262 158 50|b1 264 reach happy - 142', e: '🪟', q: '可以爬到窗戶邊嗎？', a: [['🙅', '不可以，很危險'], ['👍', '可以'], ['🧗', '爬高高看外面']], lv: 1 },
+    { sc: 'room.1|e 🪑 262 158 50|b1 264 reach happy - 154', e: '🪟', q: '可以爬到窗戶邊嗎？', a: [['🙅', '不可以，很危險'], ['👍', '可以'], ['🧗', '爬高高看外面']], lv: 1 },
     { sc: 'class|g2 160 walk smile|e ✂️ 184 150 26', e: '✂️', q: '拿剪刀走路時，要怎麼拿？', a: [['👇', '刀尖朝下慢慢走'], ['🏃', '拿著跑'], ['🤺', '揮來揮去']], lv: 1 },
     { sc: 'room|b1 160 stand scared|ml M100 104q8-8 0-16 M108 120q8-8 0-16 M220 104q-8-8 0-16 M212 120q-8-8 0-16|e 🖼️ 62 62 34 18', e: '🌏', q: '地震了，要怎麼做？', a: [['🫣', '趴下、掩護、穩住'], ['🏃', '馬上衝出去'], ['🛗', '去搭電梯']], why: '地震時趴下、掩護頭部、穩住，等搖晃停了再聽大人的話離開', lv: 1 },
     { sc: 'class|b1 100 ears scared|g2 210 ears scared f|e 🚨 276 50 32', e: '🚨', q: '聽到火災警報，要怎麼做？', a: [['👨‍👧', '跟著大人往外走'], ['🙈', '躲到床底下'], ['🛗', '去搭電梯']], lv: 1 },
@@ -5693,7 +5727,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'home|g1 120 hold smile|e 📱 120 136 16|mom 226 stand smile f', e: '📱', q: '一定要記住誰的電話？', a: [['👨‍👩‍👧', '爸爸媽媽的電話'], ['🍕', '披薩店的電話'], ['🎮', '遊戲的電話']], lv: 2 },
     { sc: 'room|b2 120 stand surprise|e 🔥 196 176 20', e: '🔥', q: '在地上看到打火機，怎麼辦？', a: [['🗣️', '告訴大人'], ['🔥', '拿來玩'], ['🎒', '放進書包']], lv: 1 },
     { sc: 'garden|b1 110 reach happy|e 🐕 216 158 60', e: '🐕', q: '看到不認識的狗狗，可以直接摸嗎？', a: [['🙋', '先問主人可不可以'], ['✋', '直接摸'], ['🦶', '踢牠']], lv: 1 },
-    { sc: 'park|e ⛈️ 160 40 50|b2 100 run scared|e 🌳 250 118 100', e: '⛈️', q: '在外面遇到打雷，可以躲在大樹下嗎？', a: [['🏠', '不行，要進到屋子裡'], ['🌳', '可以躲樹下'], ['🧗', '爬到樹上']], lv: 2 },
+    { sc: 'park.0|ob storm 0 0 1|b2 100 run scared|e 🌳 250 118 100', e: '⛈️', q: '在外面遇到打雷，可以躲在大樹下嗎？', a: [['🏠', '不行，要進到屋子裡'], ['🌳', '可以躲樹下'], ['🧗', '爬到樹上']], lv: 2 },
     { sc: 'street|e 🚙 64 146 70|e 🚗 254 150 80|b1 160 stand plain', e: '🅿️', q: '在停車場要怎麼走？', a: [['🤝', '牽著大人的手'], ['🏃', '自己跑'], ['🙈', '躲在車子後面']], lv: 1 },
     { sc: 'street|e 🚗 150 150 140|e 🙋 222 92 34', e: '🚗', q: '坐車時，頭可以伸出窗外嗎？', a: [['🙅', '不可以'], ['👍', '可以'], ['🙌', '手也伸出去']], lv: 1 },
     { sc: 'home|g2 110 stand plain|e 💻 180 142 44|e 🏠 214 76 14', e: '💻', q: '網路上有人問你家住在哪裡，怎麼辦？', a: [['🙅', '不說，告訴爸媽'], ['🏠', '告訴他'], ['📸', '傳照片給他']], lv: 2 },
@@ -5800,7 +5834,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
   const VERBS = [['run', '🏃', '跑'], ['jump', '🤸', '跳'], ['swim', '🏊', '游泳'], ['eat', '😋', '吃'], ['sleep', '😴', '睡覺'], ['read', '📖', '讀書'], ['sing', '🎤', '唱歌'], ['dance', '💃', '跳舞'],
     ['cry', '😭', '哭'], ['laugh', '😂', '笑'], ['walk', '🚶', '走路'], ['drink', '🥤', '喝'], ['write', '✍️', '寫字'], ['draw', '🎨', '畫畫'], ['cook', '🍳', '煮飯'], ['ride', '🚲', '騎車'],
     ['fly', '✈️', '飛'], ['climb', '🧗', '爬'], ['wash', '🧼', '洗'], ['play', '⚽', '玩'], ['sit', '🪑', '坐'], ['clap', '👏', '拍手']];
-  const VERB_SC = {"run": "park|b1 160 run happy|ml M112 150h-14 M114 162h-18", "jump": "park|g1 160 jump laugh", "swim": "pool|b1 160 up happy - 196|w 0 320 156", "eat": "kitchen|g1 160 eat happy|e 🍚 160 146 16", "sleep": "bedroom|b1 272 sleep calm - 140|ob quilt 262 140 1|z 90 30 170", "read": "library|g1 160 hold happy|e 📖 160 138 22", "sing": "stage|g1 160 eat laugh|e 🎤 183 112 12|ml M196 82q6 6 0 12 M204 76q10 10 0 22", "dance": "stage|g1 160 dance happy", "cry": "room|b1 160 cry cry", "laugh": "park|g1 160 hips laugh", "walk": "street|b1 160 walk smile|ml M118 176h-12 M114 166h-10", "drink": "kitchen|b1 160 eat happy|e 🥛 186 106 14", "write": "class|b1 150 seat plain - 170|e 📒 192 150 20|e ✏️ 186 130 12", "draw": "class|g1 150 seat happy - 170|e 🖼️ 192 150 20|e 🖍️ 186 130 12", "cook": "kitchen|b1 160 hold happy|e 🍳 164 136 18", "ride": "park|b1 160 seat happy - 168|e 🚲 160 168 110", "fly": "park|e 🐦 160 96 48|ml M112 84q-10-10-20-6 M208 84q10-10 20-6", "climb": "play|e 🪜 160 126 100|b1 160 up happy - 150", "wash": "bath|g1 160 hold happy|e 🧼 160 146 14|e 💧 150 128 10|e 💧 170 128 10", "play": "park|b1 110 kick happy|e ⚽ 170 176 14|b3 230 stand happy f", "sit": "class|e 🪑 150 146 100|g1 140 sitdown smile - 150", "clap": "class|g1 160 clap laugh|ml M136 120l-10-4 M134 130h-12 M184 120l10-4 M186 130h12"};
+  const VERB_SC = {"run": "park|b1 160 run happy|ml M112 150h-14 M114 162h-18", "jump": "park|g1 160 jump laugh", "swim": "pool|b1 160 up happy - 196|w 0 320 156", "eat": "kitchen|g1 160 eat happy|e 🍚 160 146 16", "sleep": "bedroom|b1 272 sleep calm - 140|ob quilt 262 140 1|z 90 30 170", "read": "library|g1 160 hold happy|e 📖 160 138 22", "sing": "stage|g1 160 eat laugh|e 🎤 183 112 12|ml M196 82q6 6 0 12 M204 76q10 10 0 22", "dance": "stage|g1 160 dance happy", "cry": "room|b1 160 cry cry", "laugh": "park|g1 160 hips laugh", "walk": "street|b1 160 walk smile|ml M118 176h-12 M114 166h-10", "drink": "kitchen.0|b1 160 eat happy|ob cup 166 112 1", "write": "class|b1 150 seat plain - 170|e 📒 192 150 20|e ✏️ 186 130 12", "draw": "class|g1 150 seat happy - 170|e 🖼️ 192 150 20|e 🖍️ 186 130 12", "cook": "kitchen.0|ob stove 258 100 1.1|ob pot 287 96 .8|b1 172 reach happy|e 🥄 222 124 16", "ride": "park|b1 160 seat happy - 168|e 🚲 160 168 110", "fly": "park|e 🐦 160 96 48|ml M112 84q-10-10-20-6 M208 84q10-10 20-6", "climb": "play|e 🪜 160 126 100|b1 160 up happy - 150", "wash": "bath|ob basin 236 150 1|g1 170 reach happy|e 🧼 208 126 14", "play": "park|b1 110 kick happy|e ⚽ 170 176 14|b3 230 stand happy f", "sit": "class|e 🪑 150 146 100|g1 140 sitdown smile - 150", "clap": "class|g1 160 clap laugh|ml M136 120l-10-4 M134 130h-12 M184 120l10-4 M186 130h12"};
   const SIMILAR = [[['大', '大小的大'], ['太', '太陽的太'], ['天', '天空的天']], [['人', '大人的人'], ['入', '入口的入'], ['八', '數字八']], [['日', '日出的日'], ['目', '眼睛，目'], ['白', '白色的白'], ['田', '田地的田']],
     [['土', '泥土的土'], ['王', '國王的王'], ['工', '工人的工']], [['木', '樹木的木'], ['本', '書本的本'], ['禾', '禾苗的禾']], [['口', '嘴巴，口'], ['回', '回家的回'], ['日', '日出的日']],
     [['力', '力氣的力'], ['刀', '刀子的刀'], ['九', '數字九']], [['午', '中午的午'], ['牛', '小牛的牛'], ['千', '一千的千']], [['手', '小手的手'], ['毛', '毛巾的毛'], ['才', '天才的才']],
@@ -5856,7 +5890,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'class|b2 110 stand shy|e 🚽 160 68 22|tch 250 stand smile f', e: '✋', q: '上課時想上廁所，要怎麼做？', a: [['✋', '舉手告訴老師'], ['🏃', '自己跑出去'], ['🤐', '一直忍著']], why: '要舉手告訴老師', lv: 1 },
     { sc: 'room|b1 110 stand scared|e 🏺 200 172 36 70', e: '🏺', q: '不小心弄壞別人的東西，怎麼辦？', a: [['🙇', '道歉並告訴大人'], ['🙈', '偷偷藏起來'], ['🤥', '說不是我']], why: '要說對不起，並告訴大人', lv: 1 },
     { sc: 'park|b2 100 stand surprise|g3 200 cry cry f', e: '😢', q: '朋友難過哭了，可以怎麼做？', a: [['🤗', '安慰他'], ['😂', '笑他'], ['🙉', '不理他']], why: '朋友難過時，可以安慰他', lv: 1 },
-    { sc: 'table|b1 90 stand happy|g2 220 stand smile f|e 🍚 100 132 28|e 🍲 220 135 30', e: '🍽️', q: '吃飯的時候，要怎麼做？', a: [['🪑', '坐好慢慢吃'], ['🏃', '邊跑邊吃'], ['📢', '大聲吵鬧']], why: '吃飯要坐好，慢慢吃', lv: 1 },
+    { sc: 'table.1|b1 90 stand happy|g2 220 stand smile f|e 🍚 132 132 24|e 🍲 178 135 24', e: '🍽️', q: '吃飯的時候，要怎麼做？', a: [['🪑', '坐好慢慢吃'], ['🏃', '邊跑邊吃'], ['📢', '大聲吵鬧']], why: '吃飯要坐好，慢慢吃', lv: 1 },
     { sc: 'home|g1 130 think surprise|e 📱 160 112 24|e 🔔 178 76 24', e: '📞', q: '接電話的時候，第一句要說什麼？', a: [['😊', '您好'], ['😤', '幹嘛'], ['🤐', '不說話']], why: '接電話要先說您好', lv: 1 },
     { sc: 'bus|e 💺 224 160 60|b1 208 sit smile - 166|gpa 100 cane sad', e: '🚌', q: '公車上老爺爺沒有位子坐，怎麼辦？', a: [['🪑', '讓座給他'], ['😴', '假裝睡覺'], ['🙄', '不理他']], why: '要讓座給老人家', lv: 1 },
     { sc: 'room|g2 110 hold smile|e 🧺 110 148 34|e 🧸 190 172 26|e 🚗 232 178 24|e 🧱 160 180 20|b3 280 stand plain f', e: '🧹', q: '玩完玩具，朋友還在收，怎麼辦？', a: [['🤝', '一起幫忙收'], ['🏃', '自己先跑走'], ['🛋️', '坐著看']], why: '大家一起收比較快', lv: 1 },
@@ -5864,7 +5898,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'kitchen|b2 100 stand smile|mom 210 stand smile f|e 🧃 280 86 30', e: '🧃', q: '想喝飲料，跟媽媽怎麼說？', a: [['🙏', '請給我飲料'], ['😤', '我要喝'], ['🦶', '一直跺腳']], why: '要東西時要說「請」', lv: 1 },
     { sc: 'room|b1 90 stand smile|g2 200 hold happy f|e 🎂 200 138 34|e 🎈 270 120 30', e: '🎂', q: '朋友生日，要跟他說什麼？', a: [['🥳', '生日快樂'], ['🙄', '哼'], ['😴', '晚安']], why: '朋友生日要說生日快樂', lv: 1 },
     { sc: 'night|b1 100 stand sleepy|mom 200 stand smile f|dad 268 stand smile f', e: '🌙', q: '晚上睡覺前，跟爸爸媽媽說什麼？', a: [['😴', '晚安'], ['🌅', '早安'], ['👋', '再見']], why: '睡覺前要說晚安', lv: 1 },
-    { sc: 'table|b1 100 stand happy|dad 220 stand smile f|e 🍚 112 130 28|e 🥢 140 132 22|e 🍲 220 130 30', e: '🍚', q: '要開始吃飯了，可以說什麼？', a: [['🙏', '我要開動了'], ['😤', '好難吃'], ['🤐', '不說話']], why: '吃飯前可以說我要開動了', lv: 1 },
+    { sc: 'table.1|b1 100 stand happy|dad 220 stand smile f|e 🍚 142 130 24|e 🥢 166 132 18|e 🍲 270 130 24', e: '🍚', q: '要開始吃飯了，可以說什麼？', a: [['🙏', '我要開動了'], ['😤', '好難吃'], ['🤐', '不說話']], why: '吃飯前可以說我要開動了', lv: 1 },
     { sc: 'park|b3 120 stand think|e 🥤 190 178 26 80|e 🗑️ 270 150 44', e: '🗑️', q: '看到地上有垃圾，怎麼辦？', a: [['🙋', '撿起來丟垃圾桶'], ['🦶', '踢到旁邊'], ['🙈', '假裝沒看到']], why: '看到垃圾可以撿起來丟掉', lv: 1 },
     { sc: 'room|b1 100 reach happy|g1 220 reach happy f|e 🚂 160 132 36', e: '🧸', q: '你和朋友都想玩同一個玩具，怎麼辦？', a: [['🔄', '輪流玩'], ['✊', '用搶的'], ['😭', '大哭大鬧']], why: '可以輪流玩，你先玩一下，再換我', say: '我們輪流玩好不好？', lv: 1 },
     { sc: 'room|b2 100 cry sad|b1 210 hold laugh f|e 🚗 210 140 30', e: '🚗', q: '朋友搶走你正在玩的車子，你可以怎麼做？', a: [['🗣️', '說請還給我'], ['👊', '打他'], ['😭', '躺地上哭']], why: '用說的，不要用打的。他不還，就請老師幫忙', say: '我還在玩，請還給我。', lv: 1 },
@@ -5886,7 +5920,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'home|b2 110 cower scared|e 🏺 180 176 36 70', e: '🏺', q: '你弄壞了東西，怕被罵，要怎麼做？', a: [['🗣️', '誠實說出來'], ['🙈', '偷偷藏起來'], ['🤥', '說是別人弄的']], why: '誠實說出來很勇敢，大人會幫你想辦法', say: '對不起，是我弄壞的。', lv: 1 },
     { sc: 'park|b1 150 stomp angry|e 💢 186 56 26', e: '😠', q: '很生氣很想打人的時候，可以怎麼做？', a: [['😮‍💨', '深呼吸數到五'], ['👊', '打人'], ['💥', '丟東西']], why: '先深呼吸數到五，再說出你很生氣', say: '我現在很生氣。', lv: 1 },
     { sc: 'park|b1 100 hips angry|g1 230 stand surprise f', e: '😡', q: '很生氣，很想說「我要揍扁你」，可以改成說什麼？', a: [['🗣️', '我很生氣，請停下來'], ['👊', '我要揍扁你'], ['🤬', '你是笨蛋']], why: '生氣可以說出來，但不說嚇人、傷人的話', say: '我很生氣，請你停下來。', lv: 1 },
-    { sc: 'table|b1 80 stand laugh|g2 160 stand laugh|b3 246 stand plain f|e 💩 120 64 28|e 🍚 160 130 24', e: '🍽️', q: '吃飯時，朋友一直說屁股、大便，大家都在笑，你可以怎麼做？', a: [['🙅', '不跟著說'], ['📢', '說得更大聲'], ['😝', '一起大叫']], why: '吃飯時不說屁股、大便，可以換個話題', say: '我們聊別的好不好？', lv: 1 },
+    { sc: 'table.0|b1 80 stand laugh|g2 160 stand laugh|b3 246 stand plain f|e 💩 120 64 28|e 🍚 202 130 24', e: '🍽️', q: '吃飯時，朋友一直說屁股、大便，大家都在笑，你可以怎麼做？', a: [['🙅', '不跟著說'], ['📢', '說得更大聲'], ['😝', '一起大叫']], why: '吃飯時不說屁股、大便，可以換個話題', say: '我們聊別的好不好？', lv: 1 },
     { sc: 'bath|e 🚽 236 140 64|b2 120 stand think', e: '🚽', q: '屁股、大便這些話，什麼時候說比較適合？', a: [['🚽', '上廁所時跟大人說'], ['🍽️', '吃飯的時候'], ['🏫', '上課時大聲說']], why: '這是身體的事，上廁所或跟爸爸媽媽說就好，不在大家面前大聲說', lv: 1 },
     { sc: 'park|g1 100 stand sad|b1 210 point laugh f', e: '😢', q: '有人說你好笨，你可以怎麼說？', a: [['🗣️', '我不喜歡你這樣說'], ['🤬', '你才笨'], ['👊', '打他']], why: '說出自己的感覺，再告訴老師', say: '我不喜歡你這樣說。', lv: 1 },
     { sc: 'park|b2 100 shh scared|g2 210 cry cry f', e: '🤭', q: '不小心說了不好聽的話，朋友難過了，怎麼辦？', a: [['🙇', '說對不起'], ['😂', '哈哈大笑'], ['🏃', '跑走']], why: '說錯話也可以道歉，下次換成好聽的話', say: '對不起，我不應該那樣說。', lv: 1 },
@@ -5899,17 +5933,17 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'home|b1 100 hold plain|e 🦖 100 138 32|sis 210 reach smile f', e: '💎', q: '有一個最寶貝、不想借的玩具，怎麼辦？', a: [['📦', '先收好，拿別的給妹妹'], ['👊', '她一碰就打她'], ['😭', '一直哭']], why: '最寶貝的可以先收好，拿別的玩具跟妹妹一起玩', say: '這個給你玩好不好？', lv: 1 },
     { sc: 'table|b1 80 reach happy|sis 160 reach happy|dad 256 stand smile f|e 🍗 160 151 36', e: '🍗', q: '晚餐只有一隻大雞腿，大家都想吃，怎麼辦？', a: [['🍽️', '切開大家分'], ['✊', '一個人搶走'], ['😡', '不給我就生氣']], why: '好吃的東西大家分著吃，一起吃更開心', say: '我們一起分著吃。', lv: 1 },
     { sc: 'table|b1 90 stand sad|sis 196 hold happy|e 🍗 196 146 28', e: '😞', q: '雞腿給了妹妹，你好失望，可以怎麼做？', a: [['🗣️', '說下次可以換我嗎'], ['💥', '摔碗生氣'], ['🙅', '都不吃飯']], why: '說出想要的，下次就有機會', say: '我好想吃，下次可以換我嗎？', lv: 1 },
-    { sc: 'table|g2 140 stand sad|e 🥦 170 130 32', e: '🥦', q: '碗裡有不喜歡的青菜，可以怎麼做？', a: [['😋', '試吃一小口'], ['🗑️', '偷偷丟掉'], ['😭', '大哭不吃']], why: '試一小口，也許會發現很好吃', say: '我吃一小口試試看。', lv: 1 },
+    { sc: 'table.1|g2 140 stand sad|e 🥦 182 130 24', e: '🥦', q: '碗裡有不喜歡的青菜，可以怎麼做？', a: [['😋', '試吃一小口'], ['🗑️', '偷偷丟掉'], ['😭', '大哭不吃']], why: '試一小口，也許會發現很好吃', say: '我吃一小口試試看。', lv: 1 },
     { sc: 'room|b1 100 hold happy|e 🧸 100 140 28|mom 220 point smile f|e ⏰ 160 50 30', e: '⏰', q: '玩得正開心，媽媽說時間到了，怎麼辦？', a: [['👍', '說好，收起來'], ['😭', '大哭不要'], ['🏃', '跑走繼續玩']], why: '時間到就停下來，明天還可以再玩', say: '好，我明天再玩。', lv: 1 },
     { sc: 'home|b2 100 hold happy|e 🎮 100 140 26|dad 220 stand smile f', e: '🎮', q: '還想玩，可以怎麼跟爸媽說？', a: [['🙏', '好好問可以再玩一次嗎'], ['😡', '我就是要玩'], ['💥', '丟東西']], why: '好好問，爸媽說不行的時候，也要接受', say: '我可以再玩一次就好嗎？', lv: 1 },
     { sc: 'room|e 📺 80 126 70|b1 170 stand sad|dad 256 point plain f', e: '📺', q: '看電視時間到了，爸爸關掉電視，你可以怎麼做？', a: [['🧸', '去玩別的'], ['😭', '大哭大叫'], ['👊', '打爸爸']], why: '電視關了，還有好多好玩的事可以做', say: '好，那我去玩積木。', lv: 1 },
     { sc: 'home|b1 100 hold happy|e 🚗 100 140 28|mom 220 point smile f|e 🛁 160 56 32', e: '🛁', q: '要洗澡了，可是你還在玩，怎麼做？', a: [['⏳', '玩完這次就去'], ['🙅', '說不要洗'], ['🏃', '躲起來']], why: '跟爸媽說好玩完這次，就說到做到', say: '我玩完這次就去洗澡。', lv: 1 },
-    { sc: 'night.1|e 🛏️ 262 158 66|b1 120 up happy|mom 210 point smile f', e: '😴', q: '睡覺時間到了，還不想睡，怎麼辦？', a: [['📖', '聽個故事就上床'], ['🏃', '一直跑來跑去'], ['😭', '大哭']], why: '睡飽了，明天才有力氣玩', say: '好，講完故事我就睡。', lv: 1 },
+    { sc: 'night.0|ob stars 0 0 1|ob bed 262 178 .8|b1 66 up happy|mom 150 point smile f', e: '😴', q: '睡覺時間到了，還不想睡，怎麼辦？', a: [['📖', '聽個故事就上床'], ['🏃', '一直跑來跑去'], ['😭', '大哭']], why: '睡飽了，明天才有力氣玩', say: '好，講完故事我就睡。', lv: 1 },
     { sc: 'park|b1 160 stomp angry|e 💢 196 60 26', e: '😠', q: '覺得很生氣、身體熱熱的，第一步要做什麼？', a: [['🛑', '先停下來'], ['👊', '打東西'], ['📢', '大叫']], why: '先停下來，不讓生氣變成打人', say: '我需要停一下。', lv: 1 },
     { sc: 'room|g1 160 stand angry', e: '🌬️', q: '哪一個是讓自己冷靜下來的好方法？', a: [['😮‍💨', '深呼吸數到五'], ['💥', '摔東西'], ['👊', '打人']], why: '慢慢吸氣、吐氣，數到五，心情會慢慢平靜', say: '吸氣，吐氣，一二三四五。', lv: 1 },
     { sc: 'room|g2 160 cry sad', e: '🫂', q: '生氣難過的時候，可以抱什麼讓自己舒服一點？', a: [['🧸', '抱抱娃娃'], ['🦶', '踢門'], ['😬', '咬人']], why: '抱抱娃娃或找爸媽抱抱，心情會好一點', say: '我想要抱抱。', lv: 1 },
     { sc: 'home|b1 110 stand scared|sis 210 cry cry f', e: '🤕', q: '不小心打了妹妹，怎麼辦？', a: [['🙇', '說對不起，問她痛不痛'], ['🏃', '跑走'], ['🙈', '說是她先的']], why: '打了人要說對不起，關心她有沒有受傷', say: '對不起，你痛不痛？', lv: 1 },
-    { sc: 'table|b1 90 stand plain|sis 200 stand happy f|e 🍰 100 130 20|e 🍰 200 149 34', e: '🍰', q: '蛋糕切好了，你的那塊比較小，可以怎麼想？', a: [['😊', '有吃到就很開心'], ['😡', '一直生氣'], ['✊', '搶別人的']], why: '有吃到就很幸福，下次可以先問能不能換', say: '有吃到我就很開心。', lv: 1 },
+    { sc: 'table.0|b1 90 stand plain|sis 200 stand happy f|e 🍰 129 130 20|e 🍰 200 149 34', e: '🍰', q: '蛋糕切好了，你的那塊比較小，可以怎麼想？', a: [['😊', '有吃到就很開心'], ['😡', '一直生氣'], ['✊', '搶別人的']], why: '有吃到就很幸福，下次可以先問能不能換', say: '有吃到我就很開心。', lv: 1 },
     { sc: 'room|b1 100 stand sad|sis 200 up happy f|e 🎲 150 178 26', e: '🏆', q: '玩遊戲輸給妹妹，你可以怎麼做？', a: [['👏', '說你好棒'], ['💥', '把遊戲推翻'], ['😭', '大哭耍賴']], why: '輸了也可以為別人鼓掌，下次再加油', say: '你好棒！我們再玩一次。', lv: 1 },
     { sc: 'store|e 🤖 52 94 30|b1 120 point happy f|mom 228 stand plain f|e 🛒 288 150 44', e: '🛒', q: '在超市想買玩具，媽媽說不行，怎麼辦？', a: [['🗣️', '好吧，生日再買'], ['😭', '躺在地上哭'], ['🦶', '跺腳生氣']], why: '不是每次都可以買，可以把它放進願望清單', say: '好吧，那我生日再買。', lv: 1 },
     { sc: 'room|b1 90 cry cry|e 🧱 166 176 24 30|e 🧱 192 170 24 -20|e 🧱 180 154 24 60|sis 254 stand surprise f', e: '🏰', q: '妹妹弄倒你的積木城堡，你好難過，可以怎麼做？', a: [['🗣️', '說我好難過，請爸媽幫忙'], ['👊', '打她'], ['💥', '弄壞她的東西']], why: '說出感覺，請大人幫忙，再一起重新蓋', say: '我好難過，可以幫我嗎？', lv: 1 },
@@ -6073,7 +6107,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
   MANNERS_MORE.push( // v138 台灣生活禮貌（捷運、超商、餐桌、鞦韆）
     { sc: 'bus|b1 120 stand smile|mom 220 stand smile f', e: '🚇', q: '在捷運上想跟媽媽說話，要怎麼說？', a: [['🤫', '小聲慢慢說'], ['📢', '大聲尖叫'], ['🦘', '在座位上跳來跳去']], why: '車上要小聲說話，才不會吵到別人', lv: 1 },
     { sc: 'store|g1 110 raise happy|mom 230 stand smile f', e: '🏪', q: '超商店員把東西交給你，要說什麼？', a: [['🙏', '說謝謝'], ['🏃', '拿了轉身就跑'], ['🙄', '不理他']], why: '別人幫我們忙，要說謝謝', lv: 1 },
-    { sc: 'table|b1 100 stand plain|mom 220 give smile f|e 🍲 190 112 30', e: '🍲', q: '媽媽端著熱湯走過來，要怎麼做？', a: [['🪑', '坐好等，離遠一點'], ['🏃', '在旁邊跑來跑去'], ['✋', '伸手去摸碗']], why: '熱湯很燙，坐好等才安全', lv: 1 },
+    { sc: 'table.1|b1 100 stand plain|mom 220 give smile f|e 🍲 172 112 24', e: '🍲', q: '媽媽端著熱湯走過來，要怎麼做？', a: [['🪑', '坐好等，離遠一點'], ['🏃', '在旁邊跑來跑去'], ['✋', '伸手去摸碗']], why: '熱湯很燙，坐好等才安全', lv: 1 },
     { sc: 'play|g1 70 stand plain|b1 210 run happy', e: '🎠', q: '有人盪鞦韆盪得很高，要站在哪裡等？', a: [['🧍', '站遠一點等'], ['🏃', '跑到鞦韆前面'], ['✋', '去拉鞦韆的鍊子']], why: '離鞦韆遠一點，才不會被撞到', lv: 1 });
   CALM.push(...CALM_MORE); MANNERS.push(...MANNERS_MORE);
   const TRASH = [
@@ -6315,7 +6349,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'class|tch 160 point smile|b1 70 stand smile|g2 260 stand smile f', e: '🧑‍🏫', q: '老師在說話的時候，要怎麼做？', a: [['👂', '安靜聽'], ['🗣️', '跟同學聊天'], ['🎮', '玩玩具']], why: '專心聽老師說話，才知道要做什麼' },
     { sc: 'class|b2 130 hold sad|e ✏️ 118 140 16 40|e ✏️ 146 142 12 -30', e: '✏️', q: '鉛筆斷了，可以怎麼做？', a: [['✏️', '用削鉛筆機削好'], ['😭', '大哭'], ['🙅', '不寫了']], why: '自己削好鉛筆，或是請同學借你一枝' },
     { sc: 'class|b1 100 reach plain|g1 220 hold smile f|e 🧽 220 140 14', e: '🤝', q: '想跟同學借橡皮擦，要怎麼說？', a: [['🙏', '可以借我嗎？'], ['✊', '直接搶過來'], ['🙈', '偷偷拿']], why: '用「請」和「可以借我嗎」，用完記得還和說謝謝' },
-    { sc: 'table|b1 90 stand happy|g2 220 stand smile f|e 🍱 100 135 30|e 🍱 220 135 30', e: '🍱', q: '午餐時間要怎麼吃飯？', a: [['🪑', '坐在位子上吃'], ['🏃', '邊跑邊吃'], ['🗑️', '不吃倒掉']], why: '坐好慢慢吃，吃不完再跟老師說' },
+    { sc: 'table.1|b1 90 stand happy|g2 220 stand smile f|e 🍱 132 135 24|e 🍱 178 135 24', e: '🍱', q: '午餐時間要怎麼吃飯？', a: [['🪑', '坐在位子上吃'], ['🏃', '邊跑邊吃'], ['🗑️', '不吃倒掉']], why: '坐好慢慢吃，吃不完再跟老師說' },
     { sc: 'class|b1 110 hold smile|e 🧹 116 143 44|g2 220 hold smile f|e 🪣 220 150 30', e: '🧹', q: '打掃時間要做什麼？', a: [['🧹', '做好自己的工作'], ['🏃', '跑去玩'], ['😴', '趴著睡覺']], why: '每個人都有自己的打掃工作，做好教室就乾淨了' },
     { sc: 'class|g1 170 sleep plain', e: '😴', q: '午休時間要做什麼？', a: [['😴', '安靜休息'], ['🗣️', '大聲聊天'], ['🏃', '在教室跑']], why: '午休要安靜，下午才有精神' },
     { sc: 'play.1|b2 110 sitcry cry|e 🩹 150 150 22', e: '🏥', q: '在學校跌倒受傷了，要去哪裡？', a: [['🏥', '健康中心'], ['🛝', '遊樂場'], ['🍱', '福利社']], why: '健康中心的阿姨會幫你擦藥' },
@@ -6329,8 +6363,8 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'class|g2 100 hips angry|b1 196 point laugh f', e: '🙅', q: '有同學一直弄你，叫他不要也不停，怎麼辦？', a: [['🧑‍🏫', '告訴老師'], ['👊', '打他'], ['🤐', '一直忍著']], why: '說不要，他還是不停，就要告訴老師' },
     { sc: 'play|g2 46 stand plain|b1 98 stand smile|g1 150 stand smile|b3 202 up happy', e: '🛝', q: '下課玩溜滑梯，要怎麼玩？', a: [['⏳', '排隊一個一個溜'], ['🧗', '從下面爬上去'], ['👐', '推前面的人']], why: '排隊、坐著往下溜，才不會受傷' },
     { sc: 'hall|b1 120 run happy|g1 220 stand surprise f', e: '🏃', q: '在走廊上要怎麼走？', a: [['🚶', '靠右慢慢走'], ['🏃', '用力跑'], ['🤸', '翻跟斗']], why: '走廊人多，用跑的很容易撞到人' },
-    { sc: 'street|b1 120 stand smile|e 🎒 98 146 22|mom 200 stand smile f|e 🚦 290 70 36', e: '🚸', q: '上學過馬路要走哪裡？', a: [['🦓', '斑馬線'], ['🚗', '車子中間'], ['🌳', '隨便穿過去']], why: '走斑馬線，看清楚紅綠燈和車子' },
-    { sc: 'street|b1 120 think plain|e 🚦 250 80 50', e: '🚦', q: '小綠人在閃，要怎麼做？', a: [['🚶', '還沒過就等下一次'], ['🏃', '用力衝過去'], ['💃', '在馬路中間跳舞']], why: '小綠人閃了，代表快變紅燈，等下一次比較安全' },
+    { sc: 'street.0|ob zebra 108 0 1|ob tlight 204 100 1 g|mom 40 stand smile|b1 100 stand smile|e 🎒 130 146 22', e: '🚸', q: '上學過馬路要走哪裡？', a: [['🦓', '斑馬線'], ['🚗', '車子中間'], ['🌳', '隨便穿過去']], why: '走斑馬線，看清楚紅綠燈和車子' },
+    { sc: 'street.0|ob zebra 120 0 1|ob walk 240 108 1|b1 110 think plain', e: '🚦', q: '小綠人在閃，要怎麼做？', a: [['🚶', '還沒過就等下一次'], ['🏃', '用力衝過去'], ['💃', '在馬路中間跳舞']], why: '小綠人閃了，代表快變紅燈，等下一次比較安全' },
     { sc: 'street|g2 130 stand sad|e 🏫 262 120 60|e ⏰ 172 60 24', e: '🧍', q: '放學了，家人還沒來接，要怎麼做？', a: [['🏫', '在學校等，告訴老師'], ['🚶', '跟陌生人走'], ['🏃', '自己跑出去找']], why: '待在學校，請老師幫忙聯絡家人' },
     { sc: 'street|b1 96 stand plain|niu 214 give smile f|e 🍬 162 106 24|e 🏫 290 50 34', e: '🍬', q: '陌生人在校門口說要給你糖果，要怎麼做？', a: [['🙅', '說不要，趕快走開'], ['🍬', '拿了跟他走'], ['🤝', '把名字告訴他']], why: '不拿陌生人的東西，告訴老師或家人' },
     { sc: 'class|b1 100 stand smile|tch 240 point smile f', e: '📖', q: '上國語課時，桌上要放什麼？', a: [['📕', '國語課本'], ['🧸', '玩具熊'], ['🍪', '餅乾']], why: '上什麼課就拿什麼課本出來' },
@@ -6348,7 +6382,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     { sc: 'class|e 🪑 170 150 80|b1 90 walk smile', e: '🪑', q: '下課離開座位，椅子要怎麼放？', a: [['🪑', '靠進桌子下面'], ['🛝', '翻倒在地上'], ['🚪', '放在門口']], why: '椅子靠好，大家走路才不會絆倒' },
     { sc: 'class|b1 90 stand plain|g2 160 stand plain|b3 230 stand plain|e 📝 160 56 30', e: '🔕', q: '考試的時候要怎麼做？', a: [['🤫', '安靜自己寫'], ['👀', '看隔壁的答案'], ['🗣️', '問同學答案']], why: '考試要自己寫，才知道自己會不會' },
     { sc: 'play|b1 60 stand smile|g2 112 stand smile|g3 216 stand sad f', e: '🧑‍🤝‍🧑', q: '新同學沒有朋友一起玩，你可以怎麼做？', a: [['👋', '邀請他一起玩'], ['🙅', '不讓他玩'], ['😂', '笑他']], why: '一句「要不要一起玩」，就能交到新朋友' },
-    { sc: 'table|g2 140 stand sad|e 🍱 156 136 32|e 🥕 196 126 22', e: '🍱', q: '不喜歡吃的菜，可以怎麼做？', a: [['🤏', '先吃一點點試試看'], ['🗑️', '全部倒掉'], ['🤮', '吐在桌上']], why: '每種菜都試一口，身體才會健康' },
+    { sc: 'table.1|g2 140 stand sad|e 🍱 182 136 24|e 🥕 100 126 22', e: '🍱', q: '不喜歡吃的菜，可以怎麼做？', a: [['🤏', '先吃一點點試試看'], ['🗑️', '全部倒掉'], ['🤮', '吐在桌上']], why: '每種菜都試一口，身體才會健康' },
     { sc: 'bath|e 🚽 236 140 64|b2 120 stand smile', e: '🧻', q: '上完廁所要記得做什麼？', a: [['🚽', '沖水和洗手'], ['🏃', '馬上跑走'], ['🧻', '把衛生紙丟地上']], why: '沖水、洗手，乾淨又衛生' },
     { sc: 'class|b1 130 stand plain|e 🦠 204 80 18|g1 240 stand surprise f', e: '😷', q: '咳嗽或打噴嚏的時候，要怎麼做？', a: [['💪', '用手肘遮住'], ['😮', '對著同學'], ['🍱', '對著便當']], why: '遮住口鼻，才不會把細菌傳給別人' },
     { sc: 'field|b1 100 stand sad|g1 200 up happy f|e 🏆 200 66 30', e: '🏆', q: '比賽輸了，要怎麼做？', a: [['👏', '幫贏的人拍手'], ['💥', '生氣摔東西'], ['😤', '說他作弊']], why: '輸了也可以有風度，下次再加油' },
