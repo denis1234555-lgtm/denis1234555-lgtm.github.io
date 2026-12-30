@@ -10,9 +10,11 @@ const SITE = 'https://denis1234555-lgtm.github.io/'; // 語音檔放在網站上
 fs.rmSync(WWW, { recursive: true, force: true });
 fs.mkdirSync(WWW, { recursive: true });
 for (const f of ['index.html', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'manifest.webmanifest']) {
-  const src = path.join(ROOT, f);
+  // 網頁版下架後，遊戲本體放在 _src/index.html（根目錄的 index.html 只是 App Store 介紹頁）
+  const src = f === 'index.html' && fs.existsSync(path.join(ROOT, '_src', f)) ? path.join(ROOT, '_src', f) : path.join(ROOT, f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(WWW, f));
 }
+if (!fs.readFileSync(path.join(WWW, 'index.html'), 'utf8').includes('const SCN_OBJ')) throw new Error('拿到的 index.html 不是遊戲本體（可能是介紹頁），請確認 _src/index.html 存在');
 
 let s = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');
 const must = (from, to) => {
