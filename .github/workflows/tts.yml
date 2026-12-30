@@ -7,7 +7,7 @@ on:
         default: all
   push:
     branches: [main]
-    paths: ['index.html', 'tools/**']
+    paths: ['index.html', '_src/index.html', 'tools/**']
   schedule:
     - cron: '7 1 1 * *'
 permissions:
