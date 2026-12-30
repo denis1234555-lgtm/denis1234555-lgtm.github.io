@@ -1,7 +1,7 @@
 import os
 os.makedirs('audio',exist_ok=True)
 import json,re,collections
-src=open('index.html',encoding='utf-8').read()
+src=open('_src/index.html' if os.path.exists('_src/index.html') else 'index.html',encoding='utf-8').read()  # 遊戲本體在 _src/（網頁版下架後）
 def chunks(t,l):
   en=l.startswith('en')
   for x in re.split(r'(?<=[!?])\s+' if en else r'(?<=[。！？；])',t):
