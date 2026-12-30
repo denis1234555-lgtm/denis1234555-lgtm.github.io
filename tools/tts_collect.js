@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-core');
 const fs=require('fs'),path=require('path');
-const SRC=path.resolve('index.html'), COL=path.resolve('_tts_col.html');
+const SRC=fs.existsSync('_src/index.html')?path.resolve('_src/index.html'):path.resolve('index.html'), COL=path.resolve('_tts_col.html'); // 遊戲本體在 _src/（網頁版下架後）
 let s=fs.readFileSync(SRC,'utf8');
 const a1='  Object.assign(GEN, YX_GEN);', a2='  const frName = k =>';
 if(!s.includes(a1)||!s.includes(a2)){console.log('找不到注入點');process.exit(1);}
