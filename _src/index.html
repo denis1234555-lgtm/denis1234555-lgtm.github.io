@@ -348,9 +348,9 @@ body { --c: var(--math); --c-soft: var(--math-soft); --c-deep: var(--math-deep);
 .ord { display: flex; gap: 4px; justify-content: center; flex-wrap: nowrap; }
 .ord span { width: clamp(46px, 13vw, 72px); aspect-ratio: 1; display: grid; place-items: center; background: var(--surface); border-radius: 14px; box-shadow: 0 4px 0 var(--line-deep); }
 .ord i { font-style: normal; font-size: clamp(1.8rem, 8vw, 2.8rem); }
-.o-pencil { width: 92%; height: auto; }
+.o-pencil { width: 96%; height: auto; }
 .o-tall { height: 100%; width: 100%; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
-.o-tall span { font-size: clamp(3.4rem, 17vw, 5.6rem); line-height: 1; transform-origin: bottom center; }
+.o-tall span { font-size: clamp(4.2rem, 21vw, 6.8rem); line-height: 1; transform-origin: bottom center; }
 .count.share { max-width: 7.5em; font-size: clamp(1.8rem, 7.5vw, 2.6rem); }
 .kids { display: flex; gap: 10px; justify-content: center; margin-top: 12px; font-size: clamp(2.4rem, 11vw, 3.4rem); }
 .week { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
@@ -837,6 +837,7 @@ img.fe { width: 1.08em; height: 1.08em; vertical-align: -.16em; object-fit: cont
 .dom-row span { color: var(--muted); font-weight: 700; }
 .ezl-card.wide { grid-column: span 2; }
 .ezl-card.wide small { font-size: .85rem; line-height: 1.45; text-align: center; color: #5B6B7C; }
+.lc-wrap { position: relative; } /* v157：學一學情境卡，小圖＋答案圖包在同一格，才不會互相疊住、文字被遮 */
 .lc-scene { position: absolute; left: 10px; top: 8px; font-size: 1.6rem; }
 .lc-kai { font-family: var(--f-kai); font-size: 2.2rem; color: #1B2A3A; }
 .lc-zy { font-size: 2rem; color: #1B2A3A; }
@@ -6132,7 +6133,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     return `<svg class="o-bin" viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="100" rx="44" ry="7" fill="#000" opacity=".08"/>${at.map(([x, y, z, r], i) => scnEmo(P[i], x, y, z, r)).join('')}</svg>`;
   }
   function pencilSVG(L, color) {
-    return `<svg class="o-pencil" viewBox="0 0 124 40" aria-hidden="true"><rect x="8" y="12" width="${L}" height="16" rx="3" fill="${color}"/><rect x="8" y="12" width="${L}" height="5" rx="2" fill="#fff" opacity=".3"/><rect x="2" y="12" width="9" height="16" rx="3" fill="#F48FB1"/><path d="M${8 + L} 12l14 8-14 8z" fill="#F3D3A8"/><path d="M${18 + L} 17.7l4 2.3-4 2.3z" fill="#2B2633"/></svg>`;
+    return `<svg class="o-pencil" viewBox="0 0 124 40" aria-hidden="true"><rect x="8" y="7" width="${L}" height="26" rx="4" fill="${color}"/><rect x="8" y="7" width="${L}" height="8" rx="3" fill="#fff" opacity=".3"/><rect x="2" y="7" width="10" height="26" rx="4" fill="#F48FB1"/><path d="M${8 + L} 7l18 13-18 13z" fill="#F3D3A8"/><path d="M${20 + L} 16.3l6 3.7-6 3.7z" fill="#2B2633"/></svg>`;
   }
   function solidHTML(id, color, cls) {
     const dk = '<path d="D" fill="#000" opacity=".22"/>', lt = '<path d="D" fill="#fff" opacity=".3"/>';
@@ -11947,7 +11948,7 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
   const lcEmo = e => `<span class="ezl-emo">${e}</span>`;
   const qaCards = (list, why) => list.filter(lv1).map(x => {
     const ans = x.a[0];
-    return { v: x.sc ? `<span class="lc-scn">${scnSVG(x.sc)}</span>` : `<span class="lc-scene">${x.e}</span>${lcEmo(ans[0])}`, t: ans[1], s: x.q, say: [[`${x.q}${ans[1]}。${why && x.why ? x.why : ''}`]], wide: 1 };
+    return { v: x.sc ? `<span class="lc-scn">${scnSVG(x.sc)}</span>` : `<span class="lc-wrap"><span class="lc-scene">${x.e}</span>${lcEmo(ans[0])}</span>`, t: ans[1], s: x.q, say: [[`${x.q}${ans[1]}。${why && x.why ? x.why : ''}`]], wide: 1 };
   });
   const LEARN = {
     cn: () => CN.filter(lv1).map(x => ({ v: lcEmo(x.e), t: `<span class="lc-kai">${x.ch}</span>`, s: x.say, say: [[x.say]] })),
@@ -12013,14 +12014,14 @@ body.zy-moe::after { content: "👩‍🏫 注音老師"; position: fixed; left:
     ezvowel: () => ['a', 'e', 'i', 'o', 'u'].map(v => { const ws = EZ_CVC.filter(x => x.v === v).slice(0, 4); return { v: `<span class="ezl-letter">${v}</span>`, t: ws.map(x => `${x.e} ${enB(x.w[0] + '<u>' + v + '</u>' + x.w[2])}`).join('　'), s: `短母音 ${v}：${EZ_VOWEL[v][1]}`, say: enS(`The short ${v} sound, ${snd(v)}, ${snd(v)}. ${ws.map(x => x.w).join(', ')}.`), wide: 1 }; })
       .concat(EZ_CVC.map(x => ({ v: lcEmo(x.e), t: enB(x.w[0] + '<u>' + x.v + '</u>' + x.w[2]), s: `中間是 ${x.v}`, say: enS(`${x.w}.`) }))),
     ezsight: () => EZ_SIGHT.map(w => { const f = EZ_SIGHT_FILL.find(x => x[1].toLowerCase() === w.toLowerCase()), full = f && f[0].replace('___', f[1]);
-      return { v: `<span class="ezl-txt">${f ? f[3] : '📖'}</span>`, t: enB(w), s: full || '', say: enS(w === 'a' ? 'a.' : `${w}.`, ...(full ? [full] : [])) }; }),
+      return { v: lcEmo(f ? f[3] : '📖'), t: enB(w), s: full || '', say: enS(w === 'a' ? 'a.' : `${w}.`, ...(full ? [full] : [])) }; }),
     ezsent: () => [['red', 'star'], ['blue', 'circle'], ['yellow', 'heart'], ['green', 'triangle']].map(([c, s]) => ({ v: ezShapeSVG(s, EZ_COLOR.find(x => x.w === c).hex, 'ezl-shape'), t: enB(`It is a ${c} ${s}.`), s: '它是…', say: enS(`It is a ${c} ${s}.`), wide: 1 }))
       .concat(EZ_POS.map(p => ({ v: `<span class="lc-pos">${ezPosStage('🐱', p[0])}</span>`, t: enB(`The cat is ${p[0]} the box.`), s: `貓${p[1]}`, say: enS(`The cat is ${p[0]} the box.`), wide: 1 })))
       .concat(['run', 'swim', 'jump', 'sing'].map(w => { const a = EZ_ACTION.find(x => x.w === w); return { v: lcEmo(a.e), t: enB(`I can ${w}.`), s: `我會${a.zh}`, say: enS(`I can ${w}.`), wide: 1 }; }))
       .concat([[2, 0], [3, 1], [4, 3], [5, 6]].map(([n, k]) => { const o = EZ_COUNT_OBJ[k]; return { v: `<span class="ezl-txt">${o[0].repeat(n)}</span>`, t: enB(`I see ${EZ_NUMW[n]} ${o[1]}.`), s: `我看到 ${n} 個`, say: enS(`I see ${EZ_NUMW[n]} ${o[1]}.`), wide: 1 }; })),
     ezqa: () => [["What's this?", "It's a cat.", '🐱'], ['What color is it?', "It's red.", '🔴'], ['How many apples?', 'Three.', '🍎🍎🍎'], ['Where is the cat?', "It's on the box.", '📦']]
       .concat(EZ_QA_SET.map(x => [x[0], x[1], x[3]]))
-      .map(([q, a, e]) => ({ v: `<span class="ezl-txt">${e}</span>`, t: `${enB(q)}<br>${enB('→ ' + a)}`, s: '', say: enS(q, a), wide: 1 })),
+      .map(([q, a, e]) => ({ v: lcEmo(e), t: `${enB(q)}<br>${enB('→ ' + a)}`, s: '', say: enS(q, a), wide: 1 })),
     ezweek: () => EZ_DAYS.map((d, i) => ({ v: lcEmo('📅'), t: enB(d), s: EZ_DAYS_ZH[i], say: enS(`${d}.`) }))
       .concat(EZ_MONTHS.map((m, i) => ({ v: lcEmo('🗓️'), t: enB(m), s: `${i + 1} 月`, say: enS(`${m}.`) })))
       .concat(EZ_WEATHER.map(([w, e, zh]) => ({ v: lcEmo(e), t: enB(`It's ${w}.`), s: zh, say: enS(`${w}. It's ${w}.`) }))),
